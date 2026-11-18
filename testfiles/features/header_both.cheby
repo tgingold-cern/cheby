@@ -1,15 +1,14 @@
-header:
-  text: |-
-    Combined header line one.
-    Combined header line two.
-  license-code: |-
-    Combined code license line one.
-    Combined code license line two.
-  license-hdl: |-
-    Combined HDL license line one.
-    Combined HDL license line two.
-
 memory-map:
+  header:
+    text: |-
+      Combined header line one.
+      Combined header line two.
+    license-code: |-
+      Combined code license line one.
+      Combined code license line two.
+    license-hdl: |-
+      Combined HDL license line one.
+      Combined HDL license line two.
   bus: wb-32-be
   name: header_both
   children:

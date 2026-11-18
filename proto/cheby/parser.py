@@ -414,6 +414,18 @@ def parse_c_header(root, el):
             error("unhandled '{}' in x-c-header {}".format(k, root.get_path()))
 
 
+def parse_header(root, el):
+    for k, v in el.items():
+        if k == 'text':
+            root.header = read_text(root, k, v, allow_empty=True)
+        elif k == 'license-code':
+            root.license['code'] = read_text(root, k, v, allow_empty=True)
+        elif k == 'license-hdl':
+            root.license['hdl'] = read_text(root, k, v, allow_empty=True)
+        else:
+            error("unhandled '{}' in header".format(k))
+
+
 def parse_yaml(filename):
     try:
         el = yamlread.load(open(filename))
@@ -428,24 +440,15 @@ def parse_yaml(filename):
         error("open error: {}: missing 'memory-map' root node".format(
             filename))
 
-    res = tree.Root()
-    if 'header' in el:
-        for k, v in el['header'].items():
-            if k == 'text':
-                res.header = read_text(res, k, v, allow_empty=True)
-            elif k == 'license-code':
-                res.license['code'] = read_text(res, k, v, allow_empty=True)
-            elif k == 'license-hdl':
-                res.license['hdl'] = read_text(res, k, v, allow_empty=True)
-            else:
-                error("unhandled '{}' in header".format(k))
-
     el = el['memory-map']
+    res = tree.Root()
 
     parse_name(res, el)
     res.c_filename = filename
     for k, v in el.items():
-        if k == 'x-map-info':
+        if k == 'header':
+            parse_header(res, v)
+        elif k == 'x-map-info':
             parse_map_info(res, v)
         elif k == 'x-enums':
             parse_enums(res, v)

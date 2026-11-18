@@ -1,10 +1,9 @@
-header:
-  text: |-
-    Header text line one.
-
-    Header text line three.
-
 memory-map:
+  header:
+    text: |-
+      Header text line one.
+
+      Header text line three.
   bus: wb-32-be
   name: header_text
   children:
