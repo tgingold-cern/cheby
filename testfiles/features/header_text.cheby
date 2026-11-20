@@ -1,6 +1,6 @@
 memory-map:
   header:
-    text: |-
+    all: |-
       Header text line one.
 
       Header text line three.

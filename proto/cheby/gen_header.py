@@ -4,12 +4,14 @@ import sys
 import cheby
 
 
-def get_file_header(root, license_kind):
-    # Create single string from header and license
-    root = root.get_root()
-    header = (root.header or "").strip()
-    license = (root.license.get(license_kind, "") or "").strip()
-    return ("\n".join((header, license))).strip()
+def get_file_header(root, kind):
+    # Create single string from the header text fields
+    header = root.get_root().header
+    common = (header.get('all') or "").strip()
+    specific = header.get(kind)
+    if specific is None:
+        specific = header.get('default') or ""
+    return ("\n".join((common, specific.strip()))).strip()
 
 
 def get_comment_token(language):
@@ -29,9 +31,9 @@ def get_comment_token(language):
     return comment_token_dict[language]
 
 
-def gen_file_header(f, header, language, root, license_kind, version=None):
+def gen_file_header(f, header, language, root, kind, version=None):
     # Generate file header including license text block and cheby data
-    text = get_file_header(root, license_kind)
+    text = get_file_header(root, kind)
 
     if text == "" and header == 'none':
         return

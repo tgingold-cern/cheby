@@ -278,14 +278,11 @@ def pprint_address_space(pp, n):
 @PrettyPrinter.register(tree.Root)
 def pprint_root(pp, n):
     pp.pp_obj('memory-map')
-    if n.header or n.license:
+    if n.header:
         pp.pp_obj('header')
-        if n.header:
-            pp.pp_block_str('text', n.header)
-        for license_kind in ('code', 'hdl'):
-            value = n.license.get(license_kind)
-            if value:
-                pp.pp_block_str('license-' + license_kind, value)
+        for kind in ('all', 'code', 'doc', 'hdl', 'default'):
+            if kind in n.header:
+                pp.pp_block_str(kind, n.header[kind])
         pp.pp_endobj()
     pprint_composite_head(pp, n)
     pp.pp_str('bus', n.bus)

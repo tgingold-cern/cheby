@@ -1191,21 +1191,30 @@ def test_file_headers():
         if args.verbose:
             print('test file headers: {}'.format(f))
         t = parse_ok(srcdir + f + '.cheby')
-        for language, license_kind, extension in formats:
+        for language, header_kind, extension in formats:
             buf = write_buffer()
-            gen_header.gen_file_header(buf, 'none', language, t, license_kind)
+            gen_header.gen_file_header(buf, 'none', language, t, header_kind)
             reference = '{}{}-header.{}'.format(srcdir, f, extension)
             if not compare_buffer_and_file(buf, reference):
                 error('{} header generation error for {}'.format(language, f))
         nbr_tests += 1
 
+    t = parse_ok(srcdir + 'features/header_licenses.cheby')
+    expected = 'Default header line one.\nDefault header line two.'
+    if gen_header.get_file_header(t, 'doc') != expected:
+        error('default header selection error')
+    nbr_tests += 1
+
+
+def test_file_header_commit():
+    global nbr_tests
+    t = parse_ok(srcdir + 'features/header_both.cheby')
     buf = write_buffer()
-    gen_header.gen_file_header(buf, 'args', 'vhdl', t, 'hdl')
-    lines = [line for line in buf.get().splitlines() if line]
-    border = '-' * 79
-    if (lines[0] != border or lines[-1] != border or
-            not any(line.startswith('-- Do not edit.') for line in lines)):
-        error('generated Cheby header framing error')
+    gen_header.gen_file_header(buf, 'commit', 'vhdl', t, 'hdl')
+    if not compare_buffer_and_file(
+            buf, srcdir + 'features/header_both-commit-header.vhdl'):
+        error('combined user and Cheby commit header generation error')
+    nbr_tests += 1
 
 
 def test_file_header_integration():
@@ -1239,11 +1248,11 @@ def test_file_header_integration():
     if not compare_buffer_and_file(buf, srcdir + f + '-full.sv'):
         error('full SV header generation error for {}'.format(f))
 
-    for style, license_kind, extension in [
+    for style, header_kind, extension in [
             ('python', 'code', 'py'),
             ('vhdl', 'hdl', 'vhdl')]:
         buf = write_buffer()
-        gen_header.gen_file_header(buf, 'none', style, t, license_kind)
+        gen_header.gen_file_header(buf, 'none', style, t, header_kind)
         print_consts.pconsts_cheby(buf, t, style)
         reference = srcdir + f + '-full-consts.' + extension
         if not compare_buffer_and_file(buf, reference):
@@ -1408,6 +1417,7 @@ def main():
         test_wbgen2cheby()
         test_consts()
         test_file_headers()
+        test_file_header_commit()
         test_file_header_integration()
         test_doc()
         test_custom()

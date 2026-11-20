@@ -416,12 +416,8 @@ def parse_c_header(root, el):
 
 def parse_header(root, el):
     for k, v in el.items():
-        if k == 'text':
-            root.header = read_text(root, k, v, allow_empty=True)
-        elif k == 'license-code':
-            root.license['code'] = read_text(root, k, v, allow_empty=True)
-        elif k == 'license-hdl':
-            root.license['hdl'] = read_text(root, k, v, allow_empty=True)
+        if k in ['all', 'code', 'doc', 'hdl', 'default']:
+            root.header[k] = read_text(root, k, v, allow_empty=True)
         else:
             error("unhandled '{}' in header".format(k))
 
