@@ -1,0 +1,14 @@
+memory-map:
+  header:
+    all: |-
+      Header text line one.
+
+      Header text line three.
+  bus: wb-32-be
+  name: header_text
+  children:
+    - reg:
+        name: value
+        address: 0x0
+        width: 32
+        access: rw

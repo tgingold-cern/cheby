@@ -414,6 +414,14 @@ def parse_c_header(root, el):
             error("unhandled '{}' in x-c-header {}".format(k, root.get_path()))
 
 
+def parse_header(root, el):
+    for k, v in el.items():
+        if k in ['all', 'code', 'doc', 'hdl', 'default']:
+            root.header[k] = read_text(root, k, v, allow_empty=True)
+        else:
+            error("unhandled '{}' in header".format(k))
+
+
 def parse_yaml(filename):
     try:
         el = yamlread.load(open(filename))
@@ -427,13 +435,16 @@ def parse_yaml(filename):
     if 'memory-map' not in el:
         error("open error: {}: missing 'memory-map' root node".format(
             filename))
-    el = el['memory-map']
 
+    el = el['memory-map']
     res = tree.Root()
+
     parse_name(res, el)
     res.c_filename = filename
     for k, v in el.items():
-        if k == 'x-map-info':
+        if k == 'header':
+            parse_header(res, v)
+        elif k == 'x-map-info':
             parse_map_info(res, v)
         elif k == 'x-enums':
             parse_enums(res, v)

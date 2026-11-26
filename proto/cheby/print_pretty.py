@@ -55,6 +55,25 @@ class PrettyPrinter(tree.Visitor):
             s = "'" + s + "'"
         self.pp_raw("{}: {}\n".format(name, s))
 
+    def pp_block_str(self, name, s):
+        if s is None:
+            return
+        if '\n' not in s:
+            self.pp_str(name, s)
+            return
+
+        if s.endswith('\n\n'):
+            chomp = '|+'
+        elif s.endswith('\n'):
+            chomp = '|'
+        else:
+            chomp = '|-'
+        self.pp_indent()
+        self.pp_raw("{}: {}\n".format(name, chomp))
+        line_indent = self.indent[-1] + '  '
+        for line in s.splitlines():
+            self.pp_raw(line_indent + line + '\n')
+
 
 def pprint_extension(pp, name, n):
     if isinstance(n, dict):
@@ -259,6 +278,12 @@ def pprint_address_space(pp, n):
 @PrettyPrinter.register(tree.Root)
 def pprint_root(pp, n):
     pp.pp_obj('memory-map')
+    if n.header:
+        pp.pp_obj('header')
+        for kind in ('all', 'code', 'doc', 'hdl', 'default'):
+            if kind in n.header:
+                pp.pp_block_str(kind, n.header[kind])
+        pp.pp_endobj()
     pprint_composite_head(pp, n)
     pp.pp_str('bus', n.bus)
     pp.pp_str('size', n.size_str)

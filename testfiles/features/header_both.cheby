@@ -1,0 +1,22 @@
+memory-map:
+  header:
+    all: |-
+      Combined header line one.
+      Combined header line two.
+    code: |-
+      Combined code license line one.
+      Combined code license line two.
+    hdl: |-
+      Combined HDL license line one.
+      Combined HDL license line two.
+    doc: |-
+      Combined documentation header line one.
+      Combined documentation header line two.
+  bus: wb-32-be
+  name: header_both
+  children:
+    - reg:
+        name: value
+        address: 0x0
+        width: 32
+        access: rw

@@ -235,6 +235,22 @@ If you need to reserve area in a module, you can use the `size`
 attribute to specify the size (in bytes) of the memory space used by
 the module.  The suffixes k, M and G are allowed.
 
+To add file header comments to generated files, the `header` attribute supports the
+following possible fields:
+
+* `all`: Text included in all supported generated file.
+
+* `code`: Text included in generated code files.
+
+* `doc`: Text included in generated documentation files.
+
+* `hdl`: Text included in generated HDL files.
+
+* `default`: Text used when no target-specific field is defined.
+
+`all` is emitted first, followed by the matching target-specific text.
+If that field is absent, `default` is used instead.
+
 It is possible to specify a semantic version using the `version`
 attribute.  The version consists of 3 numbers between 0 and 255
 separated by a dot.  The version appears in generated files. Note that

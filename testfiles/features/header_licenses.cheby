@@ -1,0 +1,19 @@
+memory-map:
+  header:
+    code: |-
+      Code license line one.
+      Code license line two.
+    hdl: |-
+      HDL license line one.
+      HDL license line two.
+    default: |-
+      Default header line one.
+      Default header line two.
+  bus: wb-32-be
+  name: header_licenses
+  children:
+    - reg:
+        name: value
+        address: 0x0
+        width: 32
+        access: rw
