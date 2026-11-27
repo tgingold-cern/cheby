@@ -4,12 +4,12 @@
 
 [build-system]
 requires = [
-         "setuptools>=45",
+         "setuptools>=61",
 ]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cheby"
+name = "cheby-hdl"
 authors = [
     {name = "CERN", email = "cheby-codegen@cern.ch"},
 ]
@@ -18,11 +18,12 @@ maintainers = [
 ]
 
 description = "Generate HDL/C/Doc from HW/SW interface description"
-license = {file = "LICENSES/GPL-3.0-or-later.txt"}
+readme = "README.md"
+license = {file = "LICENSE"}
 classifiers = [
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: GPL-3.0-or-later",
-    "Operating System :: Linux",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.6",
 ]
@@ -42,13 +43,16 @@ repository = "https://gitlab.cern.ch/be-cem-edl/common/cheby.git"
 issues = "https://gitlab.cern.ch/be-cem-edl/common/cheby/-/issues"
 
 [project.scripts]
-cheby = "cheby.main:cheby.main.main"
-gena2cheby = "cheby.gena2cheby:cheby.gena2cheby.main"
-wbgen2cheby = "cheby.wbgen2cheby:cheby.wbgen2cheby.main"
+cheby = "cheby.main:main"
+gena2cheby = "cheby.gena2cheby:main"
+wbgen2cheby = "cheby.wbgen2cheby:main"
 
 [tool.setuptools.packages.find]
 namespaces = true
 where = ["proto"]
+
+[tool.setuptools.package-data]
+"cheby.data" = ["*"]
 
 [tool.setuptools.dynamic]
 version = {attr = "cheby.__version__"}

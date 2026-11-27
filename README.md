@@ -10,10 +10,17 @@ Currently the tools are command-line tools.
 
 ## How to install cheby
 
-The Cheby tools are written in Python, so you could use the standard
-approach:
+The Cheby tools are written in Python and are packaged as `cheby-hdl`:
+
+    $  pip install cheby-hdl
+
+To install from a checkout of the sources instead:
 
     $  pip install .
+
+The package installs a Python module named `cheby`.  The unrelated `cheby`
+package on PyPI uses the same module name, so do not install both in the same
+environment.
 
 Python version 3.6 or later is required
 
