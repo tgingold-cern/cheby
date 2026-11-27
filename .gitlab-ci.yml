@@ -87,3 +87,18 @@ fecos_debian_build:
 fecos_debian_eos_publish:
   extends: .fecos_debian_eos_publish
   stage: release
+
+pypi-publish:
+  image: registry.cern.ch/docker.io/library/python:3
+  stage: release
+  variables:
+    TWINE_USERNAME: __token__
+    TWINE_PASSWORD: $GIT_TWINE_TOKEN
+    TWINE_REPOSITORY: pypi
+  script:
+    - pip install build twine
+    - python -m build
+    - python -m twine check --strict dist/*
+    - python -m twine upload --verbose -r $TWINE_REPOSITORY dist/*
+  rules:
+    - if: $CI_COMMIT_TAG
