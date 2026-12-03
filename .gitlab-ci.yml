@@ -67,7 +67,7 @@ fecos_debian_build:
     - apt install -y --no-install-recommends git devscripts python3-setuptools-scm
     - git config --global --add safe.directory "${CI_PROJECT_DIR}"
     - ./debian/rules debian/changelog
-    - apt build-dep -y --no-install-recommends -a ${ARCH}
+    - apt build-dep -y --no-install-recommends -a ${ARCH} .
 
 fecos_debian_eos_publish:
   extends: .fecos_debian_eos_publish
