@@ -5,6 +5,7 @@ dist/
 proto/cheby.egg-info/
 proto/cheby_hdl.egg-info/
 proto/Version.py
+proto/cheby/_version.py
 .pybuild/
 
 *.build
