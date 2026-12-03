@@ -56,5 +56,5 @@ where = ["proto"]
 "cheby.data" = ["*"]
 
 [tool.setuptools_scm]
-version_file = "proto/cheby/_version.py"
+write_to = "proto/cheby/_version.py" # FIXME: change to version_file once FECOS 2025-11 is gone
 local_scheme = "no-local-version"
