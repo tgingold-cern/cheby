@@ -16,5 +16,5 @@ debian/changelog:
 	rm -f $@
 	debchange --create --controlmaint \
 	    --package cheby \
-	    --newversion $(shell git describe --tags | sed 's/^v//' | cut -d '-' -f1)+$(DEB_VERSION_ID) \
+	    --newversion $(shell python3 -m setuptools_scm)+$(DEB_VERSION_ID) \
 	    --distribution unstable "Visit the project's Homepage to see its full CHANGELOG"
