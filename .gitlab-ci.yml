@@ -16,14 +16,15 @@ include:
     - pip install -r requirements.txt
 
 docs:
-  image: asciidoctor/docker-asciidoctor
+  image: registry.cern.ch/docker.io/library/python:3
   stage: build
   extends: .python_venv
   variables:
     GIT_DEPTH: 0
   script:
-    - apk add --no-cache dblatex
-    - pip install setuptools-scm asciidoc
+    - apt-get update
+    - apt-get install -y --no-install-recommends asciidoc dblatex
+    - pip install setuptools-scm
     - cd doc
     - make
   artifacts:
