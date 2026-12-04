@@ -60,8 +60,8 @@ fecos_debian_build:
   extends: .fecos_debian_build
   stage: build
   variables:
-    GIT_DEPTH: 0          # full history, so setuptools-scm sees the tags
-  before_script:
+    GIT_DEPTH: 0  # full history, so setuptools-scm sees the tags
+  before_script:  # need to override before_script to have setuptools-scm available
     - cd ${BUILD_DIR}
     - apt update
     - apt install -y --no-install-recommends git devscripts python3-setuptools-scm
