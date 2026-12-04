@@ -21,9 +21,8 @@ docs:
   extends: .python_venv
   variables:
     GIT_DEPTH: 0
-  before_script:
-    - pip install setuptools-scm asciidoc
   script:
+    - pip install setuptools-scm asciidoc
     - cd doc
     - make
   artifacts:
