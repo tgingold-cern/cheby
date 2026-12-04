@@ -488,7 +488,7 @@ To create a new release:
 
 * document changes and issues in this README.md file
 
-* increase the version in cheby/__init__.py and in doc/cheby-ug.txt
+* increase the version in doc/cheby-ug.txt
 
 * generate the pdf documentation
 
