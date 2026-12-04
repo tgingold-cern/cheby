@@ -15,6 +15,20 @@ include:
     - python -V
     - pip install -r requirements.txt
 
+docs:
+  image: asciidoctor/docker-asciidoctor
+  stage: build
+  extends: .python_venv
+  variables:
+    GIT_DEPTH: 0
+  script:
+    - pip install setuptools-scm
+    - cd doc
+    - make
+  artifacts:
+    paths:
+      - doc/cheby-ug.pdf
+
 test_generation:
   stage: validate
   extends: .python_venv

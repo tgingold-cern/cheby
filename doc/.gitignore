@@ -1,3 +1,4 @@
-*xml
+*.pdf
+*.xml
 srcs/*
 !srcs/*cheby
