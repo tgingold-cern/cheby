@@ -488,8 +488,6 @@ To create a new release:
 
 * document changes and issues in this README.md file
 
-* generate the pdf documentation
-
 * tag the git tree using git tag -a -m "create version X.Y.Z" vX.Y.0
 
 * push the tag (git push origin vX.Y.0)
