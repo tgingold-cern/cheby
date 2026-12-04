@@ -488,8 +488,6 @@ To create a new release:
 
 * document changes and issues in this README.md file
 
-* increase the version in doc/cheby-ug.txt
-
 * generate the pdf documentation
 
 * tag the git tree using git tag -a -m "create version X.Y.Z" vX.Y.0
