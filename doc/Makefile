@@ -18,13 +18,10 @@ srcs/counter.adoc: srcs/counter.cheby
 srcs/counter-reindent.adoc: srcs/counter.adoc
 	sed -e '/^=/s/^=/==/' < $< > $@
 
-$(NAME).xml: $(NAME).txt cheby-extensions.adoc srcs/counter.cheby srcs/counter_entity.vhdl srcs/counter.h srcs/counter-reindent.adoc ../proto/cheby/__init__.py
-	asciidoctor -v -d book -b docbook -a version=$$(python3 -m setuptools_scm) -a revdate="$$(git log -1 --format=%cd --date=short)" $<
-
-$(NAME).pdf: $(NAME).xml
-	a2x -f pdf --dblatex-opts="-P hyphenation.setup=sloppy" $<
+$(NAME).pdf: $(NAME).txt cheby-extensions.adoc srcs/counter.cheby srcs/counter_entity.vhdl srcs/counter.h srcs/counter-reindent.adoc ../proto/cheby/__init__.py
+	asciidoctor-pdf -v -d book -a version=$$(python3 -m setuptools_scm) -a revdate="$$(git log -1 --format=%cd --date=short)" -o $@ $<
 
 clean:
-	$(RM) $(NAME).xml $(NAME).pdf
+	$(RM) $(NAME).pdf
 	$(RM) srcs/counter.vhdl srcs/counter_entity.vhdl srcs/counter.h
 	$(RM) srcs/counter.adoc srcs/counter-reindent.adoc
