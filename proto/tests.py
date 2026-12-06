@@ -2,6 +2,8 @@
 """Simple test program"""
 import sys
 import os
+import io
+import contextlib
 import re
 import subprocess
 import argparse
@@ -9,31 +11,33 @@ from unittest.mock import patch
 import cheby.parser as parser
 import cheby.layout as layout
 import cheby.print_pretty as pprint
-import cheby.sprint as sprint
-import cheby.gen_c as gen_c
+import cheby.plugins.print_tree.sprint as sprint
+import cheby.plugins.gen_c.gen_c as gen_c
 import cheby.gen_name as gen_name
-import cheby.gen_hdl as gen_hdl
-import cheby.print_vhdl as print_vhdl
-import cheby.print_verilog as print_verilog
-import cheby.gen_laychk as gen_laychk
+import cheby.plugins.gen_hdl.gen_hdl as gen_hdl
+import cheby.plugins.gen_hdl.print_vhdl as print_vhdl
+import cheby.plugins.gen_hdl.print_verilog as print_verilog
+import cheby.plugins.gen_c.gen_laychk as gen_laychk
 import cheby.expand_hdl as expand_hdl
-import cheby.gen_gena_memmap as gen_gena_memmap
-import cheby.gen_gena_regctrl as gen_gena_regctrl
-import cheby.gen_gena_dsp as gen_gena_dsp
-import cheby.gena2cheby as gena2cheby
-import cheby.wbgen2cheby as wbgen2cheby
-import cheby.gen_wbgen_hdl as gen_wbgen_hdl
-import cheby.print_consts as print_consts
-import cheby.print_html as print_html
-import cheby.print_markdown as print_markdown
-import cheby.print_latex as print_latex
-import cheby.print_rest as print_rest
-import cheby.gen_custom as gen_custom
-import cheby.gen_edge as gen_edge
-import cheby.gen_silecs as gen_silecs
-import cheby.gen_devicetree as gen_devicetree
+import cheby.plugins.gena.gen_gena_memmap as gen_gena_memmap
+import cheby.plugins.gena.gen_gena_regctrl as gen_gena_regctrl
+import cheby.plugins.gena.gen_gena_dsp as gen_gena_dsp
+import cheby.converters.gena2cheby as gena2cheby
+import cheby.converters.wbgen2cheby as wbgen2cheby
+import cheby.plugins.gen_wbgen_hdl.gen_wbgen_hdl as gen_wbgen_hdl
+import cheby.plugins.gen_consts.print_consts as print_consts
+import cheby.plugins.gen_doc.print_html as print_html
+import cheby.plugins.gen_doc.print_markdown as print_markdown
+import cheby.plugins.gen_doc.print_latex as print_latex
+import cheby.plugins.gen_doc.print_rest as print_rest
+import cheby.plugins.gen_custom.gen_custom as gen_custom
+import cheby.plugins.gen_edge.gen_edge as gen_edge
+import cheby.plugins.gen_silecs.gen_silecs as gen_silecs
+import cheby.plugins.gen_devicetree.gen_devicetree as gen_devicetree
 import cheby.gen_header as gen_header
-from cheby.hdl.globals import gconfig, gconfig_scope
+from cheby.plugins.gen_hdl.hdl.globals import gconfig, gconfig_scope
+import cheby.main
+import cheby.plugin
 
 srcdir = os.path.join(os.path.dirname(os.path.realpath(__file__)),
                       '../testfiles/')
@@ -1380,6 +1384,63 @@ def test_devicetree():
             error('devicetree generation error for {}'.format(f))
         nbr_tests += 1
 
+def run_cli(argv):
+    """Run the cheby command line with ARGV, return its standard output."""
+    buf = io.StringIO()
+    with gconfig_scope(), contextlib.redirect_stdout(buf):
+        cheby.main.main(argv)
+    return buf.getvalue()
+
+
+def compare_string_and_file(s, filename):
+    buf = write_buffer()
+    buf.write(s)
+    return compare_buffer_and_file(buf, filename)
+
+
+def test_cli():
+    global nbr_tests
+    # Built-in plug-ins are discovered.
+    names = set(c.name for c in cheby.plugin.discover_commands())
+    expected = {'example', 'print-pretty', 'print-simple', 'print-memmap',
+                'gen-c', 'gen-c-check-layout', 'gen-hdl', 'gen-wbgen-hdl',
+                'gen-consts', 'gen-doc', 'gen-latex-template', 'gen-edge',
+                'gen-silecs', 'gen-devicetree', 'gen-install-script',
+                'gen-custom', 'gen-gena-memmap', 'gen-gena-regctrl',
+                'gen-gena-dsp', 'gen-gena-dsp-map', 'gen-gena-dsp-h',
+                'gen-gena-dsp-c'}
+    if not expected <= names:
+        error('missing commands: {}'.format(sorted(expected - names)))
+    nbr_tests += 1
+
+    # Commands produce the same output as the generators.
+    f = srcdir + 'features/header_both'
+    for argv, reference in [
+            (['gen-c'], f + '-full.h'),
+            (['gen-hdl', '--no-header'], f + '-full.vhdl'),
+            (['gen-hdl', '--no-header', '--hdl', 'sv'], f + '-full.sv'),
+            (['gen-consts', '--no-header', '--consts-style', 'python'],
+             f + '-full-consts.py')]:
+        out = run_cli(argv + ['-i', f + '.cheby'])
+        if not compare_string_and_file(out, reference):
+            error('cli error for {}'.format(' '.join(argv)))
+        nbr_tests += 1
+
+    # A command without input.
+    if not run_cli(['example']).startswith('memory-map:'):
+        error('cli error for example')
+    nbr_tests += 1
+
+    # Invalid plug-in objects are rejected.
+    for obj in [object(), cheby.plugin.Command]:
+        try:
+            cheby.plugin._commands_from(obj, 'test')
+            error('invalid plug-in accepted: {!r}'.format(obj))
+        except TypeError:
+            pass
+        nbr_tests += 1
+
+
 def main():
     global args
 
@@ -1426,6 +1487,7 @@ def main():
         test_edge()
         test_silecs()
         test_devicetree()
+        test_cli()
         print("Done ({} tests)!".format(nbr_tests))
     except TestError as e:
         werr(e.msg)

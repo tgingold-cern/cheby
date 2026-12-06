@@ -12,16 +12,16 @@ PREREQ = $(NAME).txt \
 all: $(NAME).pdf $(NAME).html
 
 srcs/counter.vhdl: srcs/counter.cheby
-	$(CHEBY) --gen-hdl=$@ -i $<
+	$(CHEBY) gen-hdl -o $@ -i $<
 
 srcs/counter_entity.vhdl: srcs/counter.vhdl
 	sed -n -e '/^entity/,/^end/p' < $< > $@
 
 srcs/counter.h: srcs/counter.cheby
-	$(CHEBY) --gen-c=$@ -i $<
+	$(CHEBY) gen-c -o $@ -i $<
 
 srcs/counter.adoc: srcs/counter.cheby
-	$(CHEBY) --doc=asciidoc --gen-doc=$@ -i $<
+	$(CHEBY) gen-doc --doc=asciidoc -o $@ -i $<
 
 srcs/counter-reindent.adoc: srcs/counter.adoc
 	sed -e '/^=/s/^=/==/' < $< > $@

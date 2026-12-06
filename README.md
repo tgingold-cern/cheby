@@ -61,7 +61,50 @@ To create a new release:
 
 ## Changelog
 
-### Version 1.8 (dev)
+### Version 2.0 (dev)
+
+**Incompatible command line changes**
+
+The generator is now selected by a command given as the first argument, and the
+output file by `-o` (default: standard output).  Only one command can be run per
+invocation.
+
+For example:
+
+`cheby --gen-hdl=out.vhdl --hdl=sv -i in.cheby`
+
+becomes:
+
+`cheby gen-hdl --hdl=sv -o out.vhdl -i in.cheby`
+
+Run `cheby --help` for the list of commands, and `cheby COMMAND --help` for their
+options.
+
+Most options are unchanged, except:
+
+| Before                                         | Now                                    |
+|------------------------------------------------|----------------------------------------|
+| `cheby --print-pretty-expanded`                | `cheby print-pretty --expanded`        |
+| `cheby --print-simple-expanded`                | `cheby print-simple --expanded`        |
+| `cheby --print-memmap-verbose`                 | `cheby print-memmap --verbose`         |
+| `cheby --gen-c-bit-struct`                     | `cheby gen-c --bit-struct`             |
+| `cheby --gen-hdl=+units`                       | `cheby gen-hdl --units`                |
+| `cheby --doc latex --doc-copy-template=FILE`   | `cheby gen-latex-template -o FILE`     |
+| `cheby --gen-edge3` (deprecated)               | removed, use `gen-edge`                |
+
+Options are now only accepted by the commands that use them (for example
+`--ff-reset` and `--hdl-preload` by `gen-hdl`).  An invalid input file is now
+reported before any output file is written.
+
+Each generator is now a plug-in in its own directory under `cheby/plugins`,
+discovered automatically.  Other Python packages can add commands through
+the `cheby.plugins` entry-point group (see the user guide).
+
+The `gena2cheby` and `wbgen2cheby` converters (and the wbgen parser) moved to
+the `cheby.converters` package.  The `gena2cheby` and `wbgen2cheby` commands
+are unchanged.
+
+### Version 1.8
 
 Fix and document `--gen-devicetree`.
 
