@@ -89,8 +89,10 @@ fecos_debian_eos_publish:
   stage: release
 
 pypi-publish:
-  image: registry.cern.ch/docker.io/library/python:3
   stage: release
+  image: registry.cern.ch/docker.io/library/python:3
+  rules:
+    - if: ($CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true")
   variables:
     TWINE_USERNAME: __token__
     TWINE_PASSWORD: $GIT_TWINE_TOKEN
@@ -100,5 +102,3 @@ pypi-publish:
     - python -m build
     - python -m twine check --strict dist/*
     - python -m twine upload --verbose -r $TWINE_REPOSITORY dist/*
-  rules:
-    - if: $CI_COMMIT_TAG
