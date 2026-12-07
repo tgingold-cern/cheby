@@ -29,6 +29,7 @@ docs:
   artifacts:
     paths:
       - doc/cheby-ug.pdf
+      - doc/cheby-ug.html
 
 test_generation:
   stage: validate
