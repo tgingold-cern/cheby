@@ -63,7 +63,7 @@ To create a new release:
 
 ### Version 2.0 (dev)
 
-**Incompatible command line changes**
+**Command line changes**
 
 The generator is now selected by a command given as the first argument, and the
 output file by `-o` (default: standard output).  Only one command can be run per
@@ -79,6 +79,13 @@ becomes:
 
 Run `cheby --help` for the list of commands, and `cheby COMMAND --help` for their
 options.
+
+The old options are still accepted (when no command is given) but are
+deprecated: cheby prints a warning with the equivalent commands, for example:
+
+    $ cheby --gen-hdl=out.vhdl --hdl=sv -i in.cheby
+    warning: this command line syntax is deprecated, use instead:
+      cheby gen-hdl -o out.vhdl --hdl sv -i in.cheby
 
 Most options are unchanged, except:
 

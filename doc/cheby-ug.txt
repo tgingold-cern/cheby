@@ -1096,7 +1096,9 @@ point.
 NOTE: Before version 2.0, actions were given as flags (for example
 `cheby --gen-hdl=output.vhdl -i input.cheby`) and several actions could be
 combined in one invocation.  Each action is now a separate command: run
-`cheby` once per output file.
+`cheby` once per output file.  The old options are still accepted when no
+command is given, but they are deprecated: `cheby` prints a warning with the
+equivalent commands.
 
 === Generating HDL
 

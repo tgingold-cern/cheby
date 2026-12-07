@@ -51,42 +51,68 @@ def expand_tree(t):
     layout.sort_tree(t)
 
 
-def load_tree(filename, expand):
-    """Parse, lay out and name FILENAME.  Expand it if EXPAND is true."""
+def load_trees(filename):
+    """Parse, lay out and name FILENAME.  Return the tree and an expanded
+    copy of it.  The input is always fully processed so that the same errors
+    and warnings are reported whatever the command, and before any output
+    is written."""
     t = cheby.parser.parse_yaml(filename)
     layout.layout_cheby(t)
     # Generate names (for C code, ports...)
     gen_name.gen_name_memmap(t)
-    if expand:
-        expand_tree(t)
-    else:
-        # Always fully process the input (on a copy) so that the same errors
-        # and warnings are reported whatever the command, and before any
-        # output is written.
-        expand_tree(copy.deepcopy(t))
-    return t
+    e = copy.deepcopy(t)
+    expand_tree(e)
+    return t, e
 
 
-def main(argv=None):
-    aparser = build_parser(discover_commands())
-    args = aparser.parse_args(argv)
-    cmd = args.cmd
-    cmd.check_arguments(args.cmd_parser, args)
-
-    if not cmd.needs_input:
-        cmd.run(args, None)
-        return
-
-    layout.word_endianness = args.word_endian
+def run_commands(filename, jobs):
+    """Run each (COMMAND, ARGS) of JOBS on FILENAME, which is loaded once.
+    Errors in the input are reported and exit with status 2."""
     try:
-        t = load_tree(args.input, cmd.should_expand(args))
-        cmd.run(args, t)
+        named, expanded = load_trees(filename)
+        for cmd, args in jobs:
+            root = expanded if cmd.should_expand(args) else named
+            if len(jobs) > 1:
+                # Commands may modify the tree, keep them independent.
+                root = copy.deepcopy(root)
+            cmd.run(args, root)
     except cheby.parser.ParseException as e:
-        sys.stderr.write("{}:{}\n".format(args.input, e))
+        sys.stderr.write("{}:{}\n".format(filename, e))
         sys.exit(2)
     except layout.LayoutException as e:
         sys.stderr.write(str(e) + '\n')
         sys.exit(2)
+
+
+def is_legacy_command_line(argv):
+    """True if ARGV uses the deprecated (cheby 1.x) syntax: it starts with
+    an option instead of a command."""
+    return (len(argv) > 0 and argv[0].startswith('-')
+            and argv[0] not in ('-h', '--help', '--version'))
+
+
+def main(argv=None):
+    if argv is None:
+        argv = sys.argv[1:]
+    commands = discover_commands()
+    aparser = build_parser(commands)
+    if is_legacy_command_line(argv):
+        import cheby.legacy
+        jobs, word_endian, filename = cheby.legacy.translate(argv, aparser)
+    else:
+        args = aparser.parse_args(argv)
+        args.cmd.check_arguments(args.cmd_parser, args)
+        jobs = [(args.cmd, args)]
+        word_endian = getattr(args, 'word_endian', 'default')
+        filename = getattr(args, 'input', None)
+
+    if filename is None:
+        # Only commands that do not read an input file.
+        for cmd, args in jobs:
+            cmd.run(args, None)
+        return
+    layout.word_endianness = word_endian
+    run_commands(filename, jobs)
 
 
 if __name__ == '__main__':

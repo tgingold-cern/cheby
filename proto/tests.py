@@ -1441,6 +1441,60 @@ def test_cli():
         nbr_tests += 1
 
 
+def test_cli_legacy():
+    global nbr_tests
+    import cheby.legacy
+    f = srcdir + 'features/header_both'
+    aparser = cheby.main.build_parser(cheby.plugin.discover_commands())
+
+    # Translation of the deprecated (cheby 1.x) options.
+    for old, new in [
+            (['--gen-c', 'o.h'], [['gen-c', '-o', 'o.h']]),
+            (['--gen-c-bit-struct', '--gen-c'], [['gen-c', '--bit-struct']]),
+            (['--hdl', 'sv', '--gen-hdl=+units', '--gen-c'],
+             [['gen-c'], ['gen-hdl', '--units', '--hdl', 'sv']]),
+            (['--print-memmap-verbose', '--print-pretty-expanded'],
+             [['print-memmap', '--verbose'], ['print-pretty', '--expanded']]),
+            (['--no-header', '--consts-style', 'python', '--gen-consts',
+              '--gen-edge3'],
+             [['gen-edge'],
+              ['gen-consts', '--consts-style', 'python', '--header', 'none']]),
+            (['--doc', 'latex', '--doc-copy-template', 't.tex'],
+             [['gen-latex-template', '-o', 't.tex']]),
+            (['--example'], [['example']])]:
+        with contextlib.redirect_stderr(io.StringIO()):
+            res, _ = cheby.legacy.translate_argv(old + ['-i', 'x.cheby'],
+                                                 aparser)
+        exp = [c if c[0] in ('example', 'gen-latex-template')
+               else c + ['-i', 'x.cheby'] for c in new]
+        if res != exp:
+            error('legacy translation of {}: {} instead of {}'.format(
+                old, res, exp))
+        nbr_tests += 1
+
+    # The deprecated options give the same output, with a warning.
+    for old, new, reference in [
+            (['--gen-c'], ['gen-c'], f + '-full.h'),
+            (['--no-header', '--hdl', 'sv', '--gen-hdl'],
+             ['gen-hdl', '--hdl', 'sv', '--header', 'none'], f + '-full.sv')]:
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            out = run_cli(old + ['-i', f + '.cheby'])
+        if not compare_string_and_file(out, reference):
+            error('cli error for {}'.format(' '.join(old)))
+        if 'deprecated' not in err.getvalue() \
+           or ' '.join(new) not in err.getvalue():
+            error('no deprecation warning for {}'.format(' '.join(old)))
+        nbr_tests += 1
+
+    # The deprecated options are only accepted without a command.
+    if cheby.main.is_legacy_command_line(['gen-c', '--gen-c']) \
+       or cheby.main.is_legacy_command_line(['--help']) \
+       or not cheby.main.is_legacy_command_line(['--gen-c', 'x.h']):
+        error('legacy command line detection')
+    nbr_tests += 1
+
+
 def main():
     global args
 
@@ -1488,6 +1542,7 @@ def main():
         test_silecs()
         test_devicetree()
         test_cli()
+        test_cli_legacy()
         print("Done ({} tests)!".format(nbr_tests))
     except TestError as e:
         werr(e.msg)
