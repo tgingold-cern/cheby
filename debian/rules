@@ -11,10 +11,16 @@ pybuild_opts := --buildsystem=pybuild -- --dir $(CURDIR)/proto
 
 override OS_VERSION_ID := $(shell grep -oP '^VERSION_ID=\K.*' /etc/os-release | tr -d '"')
 override DEB_VERSION_ID := deb$(OS_VERSION_ID)
+
+# PEP 440 -> Debian: pre-releases must sort BEFORE the final release, so
+# 1.4.4.dev5 -> 1.4.4~dev5, 1.4.3rc1 -> 1.4.3~rc1, 1.4.3a1 -> 1.4.3~a1
+SCM_VERSION = $(shell python3 -m setuptools_scm)
+DEB_SCM_VERSION = $(shell echo '$(SCM_VERSION)' | sed -E 's/\.?(dev|rc|a|b)([0-9])/~\1\2/')
+
 .PHONY: debian/changelog
 debian/changelog:
 	rm -f $@
 	debchange --create --controlmaint \
 	    --package cheby \
-	    --newversion $(shell git describe --tags | sed 's/^v//' | cut -d '-' -f1)+$(DEB_VERSION_ID) \
+	    --newversion $(DEB_SCM_VERSION)+$(DEB_VERSION_ID) \
 	    --distribution unstable "Visit the project's Homepage to see its full CHANGELOG"

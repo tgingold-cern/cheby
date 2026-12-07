@@ -13,7 +13,23 @@ include:
     - python3 -m venv .venv
     - source .venv/bin/activate
     - python -V
-    - pip install -r requirements.txt
+    - pip install --upgrade pip
+    - pip install --only-deps .
+
+docs:
+  image: asciidoctor/docker-asciidoctor
+  stage: build
+  extends: .python_venv
+  variables:
+    GIT_DEPTH: 0
+  script:
+    - pip install setuptools-scm
+    - cd doc
+    - make
+  artifacts:
+    paths:
+      - doc/cheby-ug.pdf
+      - doc/cheby-ug.html
 
 test_generation:
   stage: validate
@@ -34,31 +50,39 @@ test_interaction:
 
 deploy:
   stage: deploy
-  when: manual
-  only:
-    - master
-    - tags
   tags:
     - cheby-cd
+  rules:
+    - if: ($CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true")
+      when: manual
+      allow_failure: true
   script:
     - source integration/cern-ci.sh
 
 docker-publish:
   stage: deploy
-  only:
-    - master
   image: 
     name: gcr.io/kaniko-project/executor:debug
     entrypoint: [""]
+  rules:
+    - if: ($CI_COMMIT_TAG && $CI_COMMIT_REF_PROTECTED == "true")
   script:
     - echo "{\"auths\":{\"$CI_REGISTRY\":{\"username\":\"$CI_REGISTRY_USER\",\"password\":\"$CI_REGISTRY_PASSWORD\"}}}" > /kaniko/.docker/config.json
-    # for tagged versions: use the tag as the image name, for master: use latest
-    - export IMAGE_NAME=$(if [ -z "$CI_COMMIT_TAG" ]; then echo "latest"; else echo "$CI_COMMIT_TAG"; fi)
-    - /kaniko/executor --context $CI_PROJECT_DIR --dockerfile $CI_PROJECT_DIR/Dockerfile --destination $CI_REGISTRY_IMAGE:$IMAGE_NAME
+    - IMAGE_NAME=${CI_COMMIT_TAG:-latest}
+    - /kaniko/executor --context "$CI_PROJECT_DIR" --dockerfile "$CI_PROJECT_DIR/Dockerfile" --destination "$CI_REGISTRY_IMAGE:$IMAGE_NAME"
 
 fecos_debian_build:
   extends: .fecos_debian_build
   stage: build
+  variables:
+    GIT_DEPTH: 0  # full history, so setuptools-scm sees the tags
+  before_script:  # need to override before_script to have setuptools-scm available
+    - cd ${BUILD_DIR}
+    - apt update
+    - apt install -y --no-install-recommends git devscripts python3-setuptools-scm
+    - git config --global --add safe.directory "${CI_PROJECT_DIR}"
+    - ./debian/rules debian/changelog
+    - apt build-dep -y --no-install-recommends -a ${ARCH} .
 
 fecos_debian_eos_publish:
   extends: .fecos_debian_eos_publish

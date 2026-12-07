@@ -1,7 +1,7 @@
-# Version
-# Should be:
-# 1.6.dev0 for development
-# 1.6.rc12 for candidate
-# 1.6.0    for release
-# 1.7.dev0 for development of the next release.
-__version__ = '1.8.dev0'
+# Version is generated automatically from the git tag by setuptools-scm
+# If the _version.py file doesn't exist (i.e. during local development)
+# then use a "dev" version string
+try:
+    from ._version import version as __version__
+except ImportError:
+    __version__ = "dev"

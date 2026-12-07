@@ -5,6 +5,7 @@ import os
 import re
 import subprocess
 import argparse
+from unittest.mock import patch
 import cheby.parser as parser
 import cheby.layout as layout
 import cheby.print_pretty as pprint
@@ -1210,7 +1211,8 @@ def test_file_header_commit():
     global nbr_tests
     t = parse_ok(srcdir + 'features/header_both.cheby')
     buf = write_buffer()
-    gen_header.gen_file_header(buf, 'commit', 'vhdl', t, 'hdl')
+    with patch('cheby.__version__', '<version>'), patch('sys.argv', ['cheby']):
+        gen_header.gen_file_header(buf, 'commit', 'vhdl', t, 'hdl')
     if not compare_buffer_and_file(
             buf, srcdir + 'features/header_both-commit-header.vhdl'):
         error('combined user and Cheby commit header generation error')
