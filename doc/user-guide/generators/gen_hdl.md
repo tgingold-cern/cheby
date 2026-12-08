@@ -66,7 +66,7 @@ bits may be omitted with the `bus-granularity` attribute.
 By default the AXI4-Lite interface uses one port per signal. It is
 possible to group all signals in one input and one output port by
 setting the `x-hdl.busgroup` attribute to `True`. The VHDL package can
-be found [as an appendix](appendix/axi4lite-pkg.md). The library where the
+be found [as an appendix](../appendix/axi4lite-pkg.md). The library where the
 VHDL package is compiled can be specified through the command line tool for
 x-hdl generation by adding the argument:
 
@@ -85,7 +85,7 @@ By default the wishbone interface uses one port per wishbone signal.
 It is possible to group all signals in one input and one output port
 by setting the `x-hdl.busgroup` attribute to `True`. The VHDL package,
 originating from [OHWR general-cores](https://ohwr.org/project/general-cores),
-can also be found [as an appendix](appendix/wishbone-pkg.md). The library
+can also be found [as an appendix](../appendix/wishbone-pkg.md). The library
 where the VHDL package is compiled can be specified through the command
 line tool for x-hdl generation by adding the argument:
 

@@ -1,7 +1,7 @@
 # Gena to Cheby Conversion
 
 This page documents how gena/cheburashka files are translated to Cheby
-(see [Gena Compatibility](../gena.md)).
+(see [Gena Compatibility](../compatibility/gena.md)).
 
 In the tables below, *ignored* means the attribute is dropped during the
 conversion.

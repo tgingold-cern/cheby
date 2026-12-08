@@ -51,7 +51,7 @@ Some attributes are common to all nodes:
 * `x-wbgen`: Extensions for wbgen compatibility.
 
 More extensions and their arguments are documented in a
-[dedicated chapter](extensions.md).
+[dedicated chapter](reference/extensions.md).
 
 ## Header
 
@@ -117,7 +117,7 @@ It is possible to specify a semantic version using the `version`
 attribute.  The version consists of 3 numbers between 0 and 255
 separated by a dot.  The version appears in generated files. Note that
 `memory-map/version` **is now deprecated**, use
-`x-map-info/memmap-version` instead - see [x-map-info](extensions.md#x-map-info).
+`x-map-info/memmap-version` instead - see [x-map-info](reference/extensions.md#x-map-info).
 
 The following attributes under `x-hdl` are supported:
 
@@ -374,7 +374,7 @@ an active test using the `test-value` attribute.
 It is possible to use a different type than the register type (which
 acts as the default type). The `float` type is not available for
 fields. It is however possible to use an enumeration type by using the
-[x-enums extension](extensions.md#x-enums), where its name must be defined in
+[x-enums extension](reference/extensions.md#x-enums), where its name must be defined in
 the root `x-enums` extension.  The width of the field must be the same
 as the width of the enumeration.
 
