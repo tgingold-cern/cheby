@@ -82,12 +82,16 @@ def parse_name(node, els):
 def parse_named(node, key, val):
     if key == 'name':
         node.name = read_text(node, key, val, allow_empty=True)
-        if ' ' in node.name:
+        if node.name and ' ' in node.name:
             error("found a space in `name` field of {}".format(node.get_path()))
     elif key == 'description':
-        node.description = read_text(node, key, val)
+        node.description = read_text(node, key, val, allow_empty=True)
+        if not node.description:
+            warning(node, "`description` field of {} is empty".format(node.get_path()))
     elif key == 'comment':
         node.comment = read_text(node, key, val, allow_empty=True)
+        if not node.comment:
+            warning(node, "`comment` field of {} is empty".format(node.get_path()))
         if node.comment:
             node.comment = node.comment.rstrip()
     elif key == 'note':
