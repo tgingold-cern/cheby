@@ -162,8 +162,12 @@ class Unused:
             return not (t.then_stmts or t.else_stmts)
         elif isinstance(t, hdltree.HDLSync):
             return not (t.rst_stmts or t.sync_stmts)
+        elif isinstance(t, hdltree.HDLComb):
+            # A combinatorial process without any statement is useless, and
+            # is not valid in SystemVerilog.
+            return all(isinstance(s, hdltree.HDLComment) for s in t.stmts)
         elif isinstance(t, (hdltree.HDLComment,
-                            hdltree.HDLComb, hdltree.HDLInstance,
+                            hdltree.HDLInstance,
                             hdltree.HDLSwitch, hdltree.HDLChoice)):
             return False
         else:

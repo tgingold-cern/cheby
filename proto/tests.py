@@ -493,7 +493,8 @@ def test_hdl_ref():
               'issue79/CSR', 'bug-memory/mem64ro', 'issue87/qsm_regs', 'issue89/map',
               'issue92/blockInMap', 'issue90/bugDPSSRAMbwSel',
               'bug-repmem/bran', 'bug-empty/noout', 'bug-empty/noinp',
-              'bug-cernbe/repro', 'bug-cernbe/sub_repro']:
+              'bug-cernbe/repro', 'bug-cernbe/sub_repro',
+              'issue155/avalon_ro', 'issue155/wb_ro']:
         if args.verbose:
             print('test hdl with ref: {}'.format(f))
         cheby_file = srcdir + f + '.cheby'

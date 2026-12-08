@@ -1,0 +1,8 @@
+memory-map:
+  bus: wb-32-be
+  name: wb_ro
+  children:
+    - reg:
+        name: register
+        width: 32
+        access: ro

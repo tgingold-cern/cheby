@@ -67,8 +67,6 @@ module crossbar_wb
   reg ClkPatternBlock_ClkPattern_wt;
 
   // WB decode signals
-  always_comb
-  ;
   assign wb_en = wb_cyc_i & wb_stb_i;
 
   always_ff @(posedge(clk_i))

@@ -37,8 +37,6 @@ module no_port
   assign wr_req = (psel & pwrite) & ~penable;
   assign wr_addr = paddr;
   assign wr_data = pwdata;
-  always_comb
-  ;
 
   // Read Channel
   assign rd_req = (psel & ~pwrite) & ~penable;
