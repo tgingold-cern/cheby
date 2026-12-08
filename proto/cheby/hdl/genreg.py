@@ -518,7 +518,7 @@ class GenReg(ElGen):
 
             if n.hdl_port != 'reg' and not isinstance(f, tree.FieldReg):
                 # Append field comment to the register comment (if present)
-                if f.comment is not None:
+                if f.comment:
                     comment = (
                         f.comment if comment is None else comment + "\n" + f.comment
                     )
