@@ -26,18 +26,19 @@ Python version 3.6 or later is required
 
 ## Documentation
 
-There is a user guide in the [doc/](doc) directory.  It contains a getting started
+There is a user guide in the [doc/user-guide/](doc/user-guide) directory.  It contains a getting started
 part with an example.
 
 The documentation is built with [MkDocs](https://www.mkdocs.org/).  To build
 it, install the requirements from
-[doc/requirements.txt](doc/requirements.txt) and run `mkdocs` with the
-configuration in [doc/mkdocs.yml](doc/mkdocs.yml):
+[doc/requirements.txt](doc/requirements.txt) and run `mkdocs` from within the
+[doc/](doc) directory:
 
 ```shell
-pip install -r doc/requirements.txt
-mkdocs build -f doc/mkdocs.yml
-mkdocs serve -f doc/mkdocs.yml
+cd doc
+pip install -r requirements.txt
+mkdocs build    # output in doc/site/
+mkdocs serve    # or preview with live reload
 ```
 
 ## License

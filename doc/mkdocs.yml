@@ -6,18 +6,12 @@ site_name: Cheby User Guide
 site_description: Generate HDL/C/Doc from HW/SW interface description
 repo_url: https://gitlab.cern.ch/be-cem-edl/common/cheby
 repo_name: be-cem-edl/common/cheby
-edit_uri: -/edit/master/doc/
+edit_uri: -/edit/master/doc/user-guide/
 copyright: Copyright &copy; CERN
 
 # Paths are relative to this file.
-docs_dir: .
-exclude_docs: |
-  /mkdocs.yml
-  /mkdocs_hooks.py
-  /requirements.txt
-  /srcs/
-  __pycache__/
-site_dir: ../site
+docs_dir: user-guide
+site_dir: site
 
 theme:
   name: material

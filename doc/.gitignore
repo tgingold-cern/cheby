@@ -1,2 +1,3 @@
 srcs/*
 !srcs/*.cheby
+site/
