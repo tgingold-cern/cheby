@@ -150,7 +150,7 @@ Converted to `array`.
 Converted to `x_gena.memory-channel`, with the attributes:
 
 * `name`
-* `desription`
+* `description`
 * `acq-base-freq`
 * `acq-width`
 * `buffer-alignment`

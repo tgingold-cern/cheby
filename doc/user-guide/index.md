@@ -34,7 +34,7 @@ The hardware elements supported by Cheby are:
   transferred or to configure hardware for data transfers (like DMA
   descriptors).  To avoid possible conflicts, memories are usually one
   direction: the software can read and the hardware can write, or the
-  software can write and the hardwire can read.
+  software can write and the hardware can read.
 
 * Submap.  A submap is a sub-block of the memory map (an aligned
   continuous range of address) either defined by an external file or

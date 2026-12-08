@@ -18,7 +18,7 @@ and `submap`.
 Some attributes are common to all nodes:
 
 * `name`: The name of the node.  This is required for all nodes.  The name is
-  also used to create HDL or C names in general files.
+  also used to create HDL or C names in generated files.
 
 * `comment`: A short text that explain the purpose. It is copied into the code
   (as a comment). This attribute is not required but it is recommended to always
@@ -33,7 +33,7 @@ Some attributes are common to all nodes:
 * `children`: For nodes that have children, this is a list of the children.
 
 * `address`: An optional byte address relative to the parent.  The address must
-  be correctly aligned.  If not provided or it the value is `next`, then the
+  be correctly aligned.  If not provided or if the value is `next`, then the
   address is computed using the previous one and the alignment.  It is possible
   to go backward by providing explicit address (e.g.: the first child has address
   4 and the second one has address 0), but this is not recommended and be a source
@@ -65,7 +65,7 @@ the HW module.  It can be:
 
 * `avalon-lite-32`: AVALON bus with 32 bit of data
 
-* `axi4-lite-32`: AIX4 lite bus with 32 bit of data
+* `axi4-lite-32`: AXI4 lite bus with 32 bit of data
 
 * `cern-be-vme-SZ`: CERN VME-like bus using `SZ` data bit.  `SZ` can be
   8, 16 or 32.
@@ -126,7 +126,7 @@ The following attributes under `x-hdl` are supported:
     value is a boolean.
 
 `iogroup`
-:   Use an input and and output record (in vhdl) for the I/O. This
+:   Use an input and an output record (in vhdl) for the I/O. This
     will also generate a package to declare the records.  The value of this
     attribute is the name of the port.
 
@@ -262,7 +262,7 @@ change the generated hardware:
 
 * `rw` (read/write): This generates flip-flops whose value is directly
   available to the hardware.  The software can write to modify the value or
-  read the get the current value.  The hardware cannot change the value.
+  read to get the current value.  The hardware cannot change the value.
 
 * `wo` (write-only): Like `rw`, but the software cannot read the current value.
 

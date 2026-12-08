@@ -40,7 +40,7 @@ registers. Note that bit-field structures depend on implementation-defined (i.e.
 compiler and ABI-dependent) behavior. The order of bit fields may not be
 respected. For more information, refer to C Spec C99 6.7.2.1-11.
 
-It is also possible to generate a C program that check the layout is the same
+It is also possible to generate a C program that checks the layout is the same
 as the layout seen by Cheby.  This can be used as a consistency check.
 
 ```shell

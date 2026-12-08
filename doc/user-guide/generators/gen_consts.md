@@ -1,6 +1,6 @@
 # Generating constants file
 
-In order to write testbench, you can generate an include files that
+In order to write testbench, you can generate an include file that
 defines the address of the registers, the offset and a mask for each fields.
 
 ```shell
