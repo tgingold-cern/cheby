@@ -10,6 +10,7 @@ include:
 variables:
   EDL_CI_DOC_SRC_PATH: doc
   EDL_CI_DOC_DST_PATH: $EDL_CI_EOS_OUTPUT_DIR/doc
+  EDL_CI_EOS_PUBLISH_LATEST: true
 
 .python_venv:
   image: registry.cern.ch/docker.io/library/python:3
