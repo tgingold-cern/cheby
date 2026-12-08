@@ -1,4 +1,5 @@
 import cheby.tree as tree
+import cheby.parser as parser
 
 access_map = {'rw': 'rw', 'ro': 'r', 'wo': 'w'}
 endian_map = {'little': 'LE', 'big': 'BE'}
@@ -391,7 +392,17 @@ class Encore(object):
         hw_lif_name = get_extension(self.root, 'board-type', hw_mod_name.lower())
         hw_lif_vers = str(get_extension(self.root, 'driver-version', '1.0.0')) + \
                       str(get_extension(self.root, 'driver-version-suffix', ''))
-        edge_vers = str(get_extension(self.root, 'schema-version', '3.0'))
+
+        # Handle either edge-version or the deprecated schema-version
+        edge_vers = get_extension(self.root, 'edge-version')
+        if edge_vers is None:
+            edge_vers = get_extension(self.root, 'schema-version')
+            if edge_vers:
+                parser.warning(self.root, '`x-driver-edge/schema-version` is deprecated, replace it by `x-driver-edge/edge-version`')
+            else:
+                edge_vers = 4.1
+        edge_vers = str(edge_vers)
+
         bus = get_extension(self.root, 'bus-type', 'VME')
         endian = get_extension(self.root, 'endianness', 'big' if bus == 'VME' else 'little')
         description = get_extension(self.root, 'description', self.root.comment)
