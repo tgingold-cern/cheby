@@ -1,5 +1,3 @@
-*.pdf
-*.xml
-*.html
 srcs/*
-!srcs/*cheby
+!srcs/*.cheby
+site/
