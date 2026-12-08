@@ -1,38 +1,41 @@
-=== Changelog
+# Extensions
 
-==== core
+## Changelog
 
-===== 1.0.0 -> 2.0.0
+### core
 
-* merge '`note`' with '`description`'
+#### 1.0.0 -> 2.0.0
 
-==== x-fesa
+* merge `note` with `description`
 
-===== 1.0.0 -> 2.0.0
-* split persistence=PPM/Fesa/None to persistence=true/false and
-multiplexed=true/false
+### x-fesa
 
-==== x-gena
+#### 1.0.0 -> 2.0.0
 
-===== 1.0.0 -> 2.0.0
+* split `persistence=PPM/Fesa/None` to `persistence=true/false` and
+  `multiplexed=true/false`
 
-* replace code-fields with x-enums extension
+### x-gena
 
-=== Motivation
+#### 1.0.0 -> 2.0.0
+
+* replace `code-fields` with `x-enums` extension
+
+## Motivation
 
 In december 2019, it was decided to add versioning for the **schema**
 of the core specifications and for the schema of the extensions. The
 schema version is defined using semantic versioning. The current
 extensions are described in the following sections.
 
-=== x-map-info
+## x-map-info
 
 This extension is the successor of `x-cern-info` and some attributes
 previously used in `x-gena` as well.
 
 It contains 2 possible attributes, see below.
 
-==== ident
+### ident
 
 Ident is a unique identifier of a memory map which can be feed back to a
 ro register to provide information and identification about what type of
@@ -41,40 +44,40 @@ standardized among the different CERN groups.
 
 In RF we have a long standing list of idents (formarlly names
 ident-code in the old cheburashka based memory maps) for VME which are
-mastered centrally by John Molendijk (`+john.molendijk@cern.ch+`). For
+mastered centrally by John Molendijk (`john.molendijk@cern.ch`). For
 uTCA based boards we start from scratch with a new list of
 idents. Currently there is no central person or location to award them
 and in fact the firmware does not yet provide any meaningful data. But
 a first
-https://confluence.cern.ch/pages/viewpage.action?pageId=415713698[confluence
-page] has been created.
+[confluence page](https://confluence.cern.ch/pages/viewpage.action?pageId=415713698)
+has been created.
 
-* *Previous used ident-code attribute in x-cern-info/ident-code and
-x-gena/ident-code are migrated to x-map-info/ident*
+* **Previous used ident-code attribute in `x-cern-info/ident-code` and
+  `x-gena/ident-code` are migrated to `x-map-info/ident`**
 
-==== memmap-version
+### memmap-version
 
 The memorymap version attribut is now a semantic version only consisting
 of 3 parts with 8bits each. As an attribute value they have to be
 specified as a string separated by dots. The different parts are using
 the standard schema MAJOR.MINOR.PATCH as specified by
-https://semver.org[Semantic Versioning] These values are being exposed
+[Semantic Versioning](https://semver.org). These values are being exposed
 by according registers in the firmware/IP cores.
 
-* *Previous x-cern-info/semantic-mem-map-version is migrated to
-x-map-info/memmap-version*
-* *Previous x-gena/semantic-mem-map-version is migrated to
-x-map-info/memmap-version*
-* *Previous x-gena/map-version which was a date-code is debriacted and
-should not longer be used in new maps*
+* **Previous `x-cern-info/semantic-mem-map-version` is migrated to
+  `x-map-info/memmap-version`**
+* **Previous `x-gena/semantic-mem-map-version` is migrated to
+  `x-map-info/memmap-version`**
+* **Previous `x-gena/map-version` which was a date-code is debriacted and
+  should not longer be used in new maps**
 
-=== x-gena
+## x-gena
 
 Attributes of this extension should NOT be used anymore with new
 designs. When using the new gen-cheby generation tool, this attributes
 are ignored!
 
-=== x-fesa
+## x-fesa
 
 Attributes provided by this extension should be mainly used and/or
 decided on together with the FESA class developer or HW designer with
@@ -85,46 +88,46 @@ sufficient experience with FESA.
 * multiplexed - default=True
 * … way more ..
 
-==== generate
+### generate
 
 This attribute allows to specify a boolean value [True|False]. By
-default (even if not present) the values is set to "`True`"
+default (even if not present) the values is set to "True"
 
 The FESA generator will create a matching field in the data store of the
 FESA class for each register if the attribute is not specified or
-explicitly declared with "`True`". If you want to avoid this because the
+explicitly declared with "True". If you want to avoid this because the
 data does not need to be stored anywhere (for example because you are
 reading it every time on the fly from the hardware) this attribute can
 be used to suppress generation of a field.
 
-A warning should be issued if the value is set to "`False`" but
-additional attributes such as for example "`persistence`" or
-"`multiplexed`" are specified.
+A warning should be issued if the value is set to "False" but
+additional attributes such as for example "persistence" or
+"multiplexed" are specified.
 
-==== persistence
+### persistence
 
 This flag existed already in the past but it’s usage was rather obscure.
 The previous functionality has been split into 2 attributes. One of them
 is the persistence attribute. It now does only what the name implies: If
-specified with "`True`" the according setting field in the data store
+specified with "True" the according setting field in the data store
 will be marked as persistent as well; which means it’s value is
 regularly written into the persistency file. Later one is used to
 restore the value(s) of the fields when a FESA processes is restarted.
 Thus it makes for example little sense to declare a status, fault or
-other acquisition field (aka ro register) as "`persistence`" as the
+other acquisition field (aka ro register) as "persistence" as the
 state most likely has changed in the meantime.
 
-==== multiplexed
+### multiplexed
 
 In the past FESA provided a attribute called multiplexed. As of FESA3
 v.7.0.0 this has changed. Now they distinct between multiplexed (setting
 fields) and cycle-bound (acquisition fields). For the sake of simplicity
-in Reksio we provide only one attribute called "`multiplexed`".
+in Reksio we provide only one attribute called "multiplexed".
 Depending of the type of the register the attribute belongs to, it is
 translated correctly to either of the 2 previous choices depending on
 the register type (ro, rw)
 
-=== x-driver-edge
+## x-driver-edge
 
 TBD: For now this is just the list of existing attributes, further
 documentation needs to be added:
@@ -145,24 +148,25 @@ documentation needs to be added:
 * generate: set to False to exclude this block/reg from the driver
 * fifo: set FIFO depth. To be used within a reg
 * block-prefix
-* expand: set to _True_ to expand block, submap or repeat (with single reg) nodes instead of having a
-single line with increased depth
-* include: set to _False_ when a direct included submap (_True_) does not have a parent `+block+`
+* expand: set to *True* to expand block, submap or repeat (with single reg)
+  nodes instead of having a single line with increased depth
+* include: set to *False* when a direct included submap (*True*) does not
+  have a parent `block`
 
 Might be added at some point:
 
 * default-pci-bar-name
 * generate-separate-library
 
-==== bus-type
+### bus-type
 
 Currently supported: VME, PCI, VME64x, PLATFORM
 
-==== schema-version
+### schema-version
 
 The EDGE version to be used; currently supported 3.x and 4.x
 
-==== driver-version
+### driver-version
 
 Even there is no clean solution and clear solution yet on the CCDE side,
 it is possible to specify a specific version to be used for a specific
@@ -172,14 +176,14 @@ driver. The GUI makes sure the version follows the constraints of
 MAJOR.MINOR.PATCH format. This version is direclty feed into the CSV
 file generated by the Reksio GUI and used by edge to generate a driver.
 
-==== driver-version-suffix
+### driver-version-suffix
 
 With the limitation to MAJOR.MINOR.PATCH for production the feature of
 re-releasing a driver is prevented by intention. In order to deal with
 this during development, this attribute allows the use of an arbitrary
-suffix i.e. “_dev”.
+suffix i.e. “_dev”.
 
-==== device-info
+### device-info
 
 The PCI device info is mandatory for PCI modules as the kernel idenifies
 the board with this ID in order to know which driver to load to access
@@ -196,11 +200,11 @@ which fits more than one card.
 * subdevice-id
 * revision-id (for VME64x)
 
-==== CHILDREN x-driver-edge
+### CHILDREN x-driver-edge
 
 Beside the attributes above x-driver-edge provides to elements
-(children) to be specified, for example in an `+address-space+` (see
-higher).
+(children) to be specified, for example in an `address-space` (see
+[Address-space](file-format.md#address-space)).
 
 * number
 * addr-mode
@@ -208,7 +212,7 @@ higher).
 * [size]
 * [dma-mode]
 
-==== interrupt-controllers
+### interrupt-controllers
 
 With the following attributes, for each interrupt-controller:
 
@@ -221,12 +225,11 @@ With the following attributes, for each interrupt-controller:
 * type: IRQ_V, IRQ_L, ASSERT
 * args: min-val, max-val
 
-=== x-conversions
+## x-conversions
 
-=== x-wbgen
+## x-wbgen
 
-[[x-devicetree]]
-=== x-devicetree
+## x-devicetree
 
 The `x-devicetree` extension describes how a memory map generates a
 device tree (via `cheby gen-devicetree`). It can be attached to a
@@ -234,39 +237,45 @@ device tree (via `cheby gen-devicetree`). It can be attached to a
 
 Its value is a mapping with:
 
-`label`:: node label, e.g. `intc0`
-`include`:: sibling `submap` name whose range is added to this
-  node's `reg`.
-`children`:: list of properties to emit.  Each item is a mapping with
-  a single key:
+`label`
+:   node label, e.g. `intc0`
 
-* string: `+{name, value}+` -> `name = "value";`
-* phandle: `+{name, value}+` -> `+name = <&value>;+`
-* u32: `+{name, value}+` -> `+name = <value>;+`
-* boolean: `+{name}+` -> `name;`
+`include`
+:   sibling `submap` name whose range is added to this node's `reg`.
+
+`children`
+:   list of properties to emit.  Each item is a mapping with
+    a single key:
+
+    * string: `{name, value}` -> `name = "value";`
+    * phandle: `{name, value}` -> `name = <&value>;`
+    * u32: `{name, value}` -> `name = <value>;`
+    * boolean: `{name}` -> `name;`
 
 On a `memory-map` it describes the root node: any common properties,
-the `+#address-cells+` and `+#size-cells+` properties, then the children
-from the submaps using `+[label: ]name@address+`.
+the `#address-cells` and `#size-cells` properties, then the children
+from the submaps using `[label: ]name@address`.
 
 A runnable example can be found in `testfiles/devicetree/soc.cheby`.
 
-[[x-interrupts]]
-=== x-interrupts
+## x-interrupts
 
 The `x-interrupts` extension is tightly linked to `x-devicetree`
 extension and describes the interrupt wiring between `submap`
 nodes. Its value is a mapping with a `children` list of items, each a
 mapping with a single key:
 
-`out`:: an interrupt output pin, with a mandatory `name`.
-`in`:: an interrupt input pin, making the node an interrupt
-  controller, with `name`, `index`, and `source`.
+`out`
+:   an interrupt output pin, with a mandatory `name`.
+
+`in`
+:   an interrupt input pin, making the node an interrupt
+    controller, with `name`, `index`, and `source`.
 
 A node with `in` items gets an `interrupt-controller` property and
 needs a label (explicit `label` or auto-created).
 
-=== x-enums
+## x-enums
 
 Enumerations - reusable replacement of `x-gena/code-fields`.
 
@@ -281,12 +290,12 @@ Each enumeration item contains:
 * (optional) description
 * (optional) comment
 * children
-** item
-*** name
-*** value
+    * item
+        * name
+        * value
 
-=== Deprecated extensions
+## Deprecated extensions
 
-==== x-cern-info
+### x-cern-info
 
-This attribute is deprecated! Please use link:#x-map-info[x-map-info]
+This attribute is deprecated! Please use [x-map-info](#x-map-info).

@@ -7,6 +7,10 @@ include:
     file:
       - 'gitlab-ci/debian-packages.yml'
 
+variables:
+  EDL_CI_DOC_SRC_PATH: doc
+  EDL_CI_DOC_DST_PATH: $EDL_CI_EOS_OUTPUT_DIR/doc
+
 .python_venv:
   image: registry.cern.ch/docker.io/library/python:3
   before_script:
@@ -15,21 +19,6 @@ include:
     - python -V
     - pip install --upgrade pip
     - pip install --only-deps .
-
-docs:
-  image: asciidoctor/docker-asciidoctor
-  stage: build
-  extends: .python_venv
-  variables:
-    GIT_DEPTH: 0
-  script:
-    - pip install setuptools-scm
-    - cd doc
-    - make
-  artifacts:
-    paths:
-      - doc/cheby-ug.pdf
-      - doc/cheby-ug.html
 
 test_generation:
   stage: validate

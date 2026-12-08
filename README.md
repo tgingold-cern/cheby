@@ -29,10 +29,16 @@ Python version 3.6 or later is required
 There is a user guide in the [doc/](doc) directory.  It contains a getting started
 part with an example.
 
-To build the documentation, simply run `make` from within the [doc/](doc) directory.
+The documentation is built with [MkDocs](https://www.mkdocs.org/).  To build
+it, install the requirements from
+[doc/requirements.txt](doc/requirements.txt) and run `mkdocs` with the
+configuration in [doc/mkdocs.yml](doc/mkdocs.yml):
 
-Please note that the documentation build process requires
-[asciidoc](http://asciidoc.org/) and [asciidoctor](https://asciidoctor.org/).
+```shell
+pip install -r doc/requirements.txt
+mkdocs build -f doc/mkdocs.yml
+mkdocs serve -f doc/mkdocs.yml
+```
 
 ## License
 

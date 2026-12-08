@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# SPDX-FileCopyrightText: 2026 CERN
+
+site_name: Cheby User Guide
+site_description: Generate HDL/C/Doc from HW/SW interface description
+repo_url: https://gitlab.cern.ch/be-cem-edl/common/cheby
+repo_name: be-cem-edl/common/cheby
+edit_uri: -/edit/master/doc/
+copyright: Copyright &copy; CERN
+
+# Paths are relative to this file.
+docs_dir: .
+exclude_docs: |
+  /mkdocs.yml
+  /mkdocs_hooks.py
+  /requirements.txt
+  /srcs/
+  __pycache__/
+site_dir: ../site
+
+theme:
+  name: material
+  features:
+    - content.code.copy
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+hooks:
+  - mkdocs_hooks.py
+
+watch:
+  - srcs/counter.cheby
+  - mkdocs_hooks.py
+
+nav:
+  - Introduction: index.md
+  - User Starting Guide: getting-started.md
+  - Cheby File Format: file-format.md
+  - Generated HDL: generated-hdl.md
+  - Gena Compatibility: gena.md
+  - wbgen Compatibility: wbgen.md
+  - Command-Line Tool: command-line.md
+  - Extensions: extensions.md
+  - Reference:
+      - File Format Schema: reference/schema.md
+      - Gena Conversion: reference/gena-conversion.md
+  - Appendices:
+      - axi4lite_pkg: appendix/axi4lite-pkg.md
+      - wishbone_pkg: appendix/wishbone-pkg.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.snippets:
+      # Made absolute by mkdocs_hooks.py, so the build works from any directory.
+      base_path:
+        - srcs
+        - ../testfiles/tb
+      check_paths: true
