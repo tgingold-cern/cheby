@@ -1,0 +1,8 @@
+memory-map:
+  bus: avalon-lite-32
+  name: avalon_ro
+  children:
+    - reg:
+        name: register
+        width: 32
+        access: ro
