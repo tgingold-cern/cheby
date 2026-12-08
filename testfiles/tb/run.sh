@@ -52,7 +52,7 @@ build_any()
 
     echo "### Building"
     for (( i = 0; i < ${#file_names[@]}; i++ )); do
-        $CHEBY --no-header -i "${file_names[$i]}.cheby" --gen-hdl="${file_names[$i]}.vhdl"
+        $CHEBY gen-hdl --no-header -i "${file_names[$i]}.cheby" -o "${file_names[$i]}.vhdl"
     done
 
     if [[ "${REGEN}" == "true" || "${REGEN}" == "1" ]]; then

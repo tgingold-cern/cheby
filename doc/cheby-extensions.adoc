@@ -229,7 +229,7 @@ With the following attributes, for each interrupt-controller:
 === x-devicetree
 
 The `x-devicetree` extension describes how a memory map generates a
-device tree (via `--gen-devicetree`). It can be attached to a
+device tree (via `cheby gen-devicetree`). It can be attached to a
 `memory-map` (the root) and to `submap` nodes.
 
 Its value is a mapping with:

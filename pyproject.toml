@@ -45,15 +45,15 @@ issues = "https://gitlab.cern.ch/be-cem-edl/common/cheby/-/issues"
 
 [project.scripts]
 cheby = "cheby.main:main"
-gena2cheby = "cheby.gena2cheby:main"
-wbgen2cheby = "cheby.wbgen2cheby:main"
+gena2cheby = "cheby.converters.gena2cheby:main"
+wbgen2cheby = "cheby.converters.wbgen2cheby:main"
 
 [tool.setuptools.packages.find]
 namespaces = true
 where = ["proto"]
 
 [tool.setuptools.package-data]
-"cheby.data" = ["*"]
+"cheby.plugins.gen_doc" = ["data/*"]
 
 [tool.setuptools_scm]
 write_to = "proto/cheby/_version.py"    # FIXME: change to version_file once FECOS 2025-11 is gone

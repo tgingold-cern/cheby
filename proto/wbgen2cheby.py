@@ -1,4 +1,4 @@
 #! /usr/bin/env python
-import cheby.wbgen2cheby
+import cheby.converters.wbgen2cheby
 
-cheby.wbgen2cheby.main()
+cheby.converters.wbgen2cheby.main()

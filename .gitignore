@@ -1,5 +1,6 @@
 *~
 *.pyc
+__pycache__
 build/
 dist/
 proto/cheby.egg-info/
@@ -7,7 +8,6 @@ proto/cheby_hdl.egg-info/
 proto/Version.py
 proto/cheby/_version.py
 .pybuild/
-
 *.build
 *.deb
 *.changes
@@ -17,3 +17,4 @@ debian/*
 !debian/copyright
 !debian/rules
 !debian/*.lintian-overrides
+venv/
