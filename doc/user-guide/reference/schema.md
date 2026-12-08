@@ -16,7 +16,7 @@ node, or a list of nodes.  In the Cheby format, the type of the value
 for a tuple is fixed.
 
 It is possible to add extensions to the description, using a node name
-that starts with `x_` (or `x-`).  The extension to support Cheburaska
+that starts with `x_` (or `x-`).  The extension to support Cheburashka
 particularities is `x_gena`.
 
 ## Some definitions
@@ -29,7 +29,7 @@ the processor.
 An **address** is a number that identifies a particular byte in the memory.
 
 The physical data representation is defined by the following parameters.  Not
-all combinaisons need to be supported.
+all combinations need to be supported.
 
 * `byte_size`: number of bits per byte (always 8).  Addresses unit is the byte.
 * `bit_endianness`: how bits are numbered in a byte/word (always LE)
@@ -94,11 +94,11 @@ node is `memory-map`, there is only one root node, and it has these attributes:
 :   Define the endianness of register longer than one word.
     The default value is defined by the bus (big-endian for `be-vme` and
     `wb-32-be`, little-endian for `apb-32` and `axi4-lite-32`), but can be
-    overriden by this attribute.  The value can be: `little`, `big` or
+    overridden by this attribute.  The value can be: `little`, `big` or
     `none`.  `none` means that no register can be longer than a word.
 
 `name`: *string*
-:   Identifier that names the memory map.  Names must be uniq at the same level.
+:   Identifier that names the memory map.  Names must be unique at the same level.
 
 `comment`: *string*
 :   Short string (should fit on one line) that describes the map.  This is
@@ -143,7 +143,7 @@ directly. Contrary to fields, a register is addressable.
 :   Access mode from the SW point of view.  One of:
 
     * `rw`: register can be written or read.
-    * `ro`: register can only be read. Values read can be different (eg: a
+    * `ro`: register can only be read. Values read can be different (e.g. a
       status)
     * `cst`: register can only be read and is constant (at least between
       two resets).
@@ -160,7 +160,7 @@ directly. Contrary to fields, a register is addressable.
 
 `address`: *address*
 :   Register addresses must not overlap, except if one register is `ro`
-    and the other is `wo`.  This is needed to described existing devices
+    and the other is `wo`.  This is needed to describe existing devices
     (like wb i2c master), but this practice is deprecated.  HDL generators
     don't need to support overlap.
 
@@ -210,14 +210,14 @@ A block regroups declarations.
 
 `name`: *string*<br>`description`: *string*<br>`comment`: *string*<br>`note`: *string*
 :   If several blocks have the same name, they are considered as the same
-    logical block; and only the first one can have a desription and a comment
+    logical block; and only the first one can have a description and a comment
     [TO BE REFINED]
 
 `address`: *address*
 :   Address of the block.
 
 `align`: *boolean*
-:   If set to false, then doesn't enfore any restriction on size and
+:   If set to false, then doesn't enforce any restriction on size and
     alignment. The default value is true.
 
 `size`: *number*
@@ -230,7 +230,7 @@ A block regroups declarations.
 ## submap
 
 A submap allows to import a memory map from an external file.
-A generic submap doesn't have any external file a just specify a range of
+A generic submap doesn't have any external file and just specifies a range of
 address that are decoded and handled externally through a bus.
 
 `name`: *string*<br>`description`: *string*<br>`comment`: *string*<br>`note`: *string*
@@ -240,7 +240,7 @@ address that are decoded and handled externally through a bus.
 :   Address of the submap.
 
 `align`: *boolean*
-:   If set to false, then doesn't enfore any restriction on size and
+:   If set to false, then doesn't enforce any restriction on size and
     alignment. The default value is true.
 
 `filename`: *string*
@@ -289,7 +289,7 @@ enough to deserve a specific name (and not an attribute of a block).
 :   Address of the array.
 
 `align`: *boolean*
-:   If set to false, then doesn't enfore any restriction on size and
+:   If set to false, then doesn't enforce any restriction on size and
     alignment. The default value is true.
 
 `repeat`: *number*
@@ -303,7 +303,7 @@ enough to deserve a specific name (and not an attribute of a block).
 :   Content of each element of the array.
 
 !!! note
-    Memorys are represented as arrays that must be aligned.
+    Memories are represented as arrays that must be aligned.
 
 !!! info "Compatibility"
     Compared to wbgen, the following features of memories are not supported:
@@ -330,7 +330,7 @@ Describe a RAM or a ROM.
 
 ## repeat
 
-Repeatition of a structure.  They are considered to be important
+Repetition of a structure.  They are considered to be important
 enough to deserve a specific name (and not an attribute of a block).
 
 `name`: *string*<br>`description`: *string*<br>`comment`: *string*<br>`note`: *string*
@@ -343,7 +343,7 @@ enough to deserve a specific name (and not an attribute of a block).
 :   Number of repetitions.
 
 `size`: *number*
-:   Optionnal number of bytes for the repetition. Must be large enough to
+:   Optional number of bytes for the repetition. Must be large enough to
     contain all the children.
 
 `children`: `{ reg | block | array }`

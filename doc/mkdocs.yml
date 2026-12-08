@@ -44,13 +44,24 @@ nav:
   - Introduction: index.md
   - User Starting Guide: getting-started.md
   - Cheby File Format: file-format.md
-  - Generated HDL: generated-hdl.md
-  - Gena Compatibility: gena.md
-  - wbgen Compatibility: wbgen.md
   - Command-Line Tool: command-line.md
-  - Extensions: extensions.md
+  - Plug-ins: plugins.md
+  - Generators:
+    - Text: generators/print.md
+    - HDL: generators/gen_hdl.md
+    - EDGE: generators/gen_edge.md
+    - C Header: generators/gen_c.md
+    - Documentation: generators/gen_doc.md
+    - Constants: generators/gen_consts.md
+    - SILECS: generators/gen_silecs.md
+    - Devicetree: generators/gen_devicetree.md
+    - Custom: generators/gen_custom.md
+  - Compatibility:
+      - Gena: compatibility/gena.md
+      - wbgen: compatibility/wbgen.md
   - Reference:
       - File Format Schema: reference/schema.md
+      - Extensions: reference/extensions.md
       - Gena Conversion: reference/gena-conversion.md
   - Appendices:
       - axi4lite_pkg: appendix/axi4lite-pkg.md

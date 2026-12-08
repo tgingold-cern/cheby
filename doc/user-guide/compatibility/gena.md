@@ -28,7 +28,7 @@ The `cheby` tool can also generate the C and header files for DSP access:
 cheby gen-gena-dsp -i INPUT.cheby
 ```
 
-This will creates `DSP/include/MemMapDSP_X.h`, `DSP/include/vmeacc_X.h` and
+This will create `DSP/include/MemMapDSP_X.h`, `DSP/include/vmeacc_X.h` and
 `DSP/vmeacc_X.c` (where `X` is the name of the design).
 
 You can also generate each file individually:

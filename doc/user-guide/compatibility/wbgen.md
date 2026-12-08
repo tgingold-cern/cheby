@@ -8,7 +8,7 @@ file:
 wbgen2cheby FILE.wb
 ```
 
-This generate a cheby file on the standard output.  Note that this file
+This generates a cheby file on the standard output.  Note that this file
 contains extensions using `x-wbgen` arrays.
 
 It is possible to generate a VHDL file that is very similar to the VHDL
