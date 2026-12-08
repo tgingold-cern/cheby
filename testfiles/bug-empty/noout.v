@@ -44,8 +44,6 @@ module noout
   reg [2:2] wr_adr_d0;
 
   // WB decode signals
-  always @(wb_sel_i)
-  ;
   assign wb_en = wb_cyc_i & wb_stb_i;
 
   always @(posedge(clk_i))

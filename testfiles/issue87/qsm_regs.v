@@ -73,8 +73,6 @@ module qsm_regs
   reg [31:0] wr_dat_d0;
 
   // WB decode signals
-  always @(wb.sel)
-  ;
   assign adr_int = wb.adr[10:2];
   assign wb_en = wb.cyc & wb.stb;
 

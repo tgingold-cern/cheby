@@ -29,8 +29,6 @@ module sramrw
   wire mymem_we;
 
   // WB decode signals
-  always_comb
-  ;
   assign adr_int = wb.adr[7:2];
   assign wb_en = wb.cyc & wb.stb;
 

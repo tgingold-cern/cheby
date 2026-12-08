@@ -36,8 +36,6 @@ module semver2
   reg [31:0] wr_dat_d0;
 
   // WB decode signals
-  always_comb
-  ;
   assign wb_en = wb_cyc_i & wb_stb_i;
 
   always_ff @(posedge(clk_i))

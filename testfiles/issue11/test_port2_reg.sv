@@ -30,8 +30,6 @@ module sreg
   reg wr_req_d0;
 
   // WB decode signals
-  always_comb
-  ;
   assign wb_en = wb_cyc_i & wb_stb_i;
 
   always_ff @(posedge(clk_i))

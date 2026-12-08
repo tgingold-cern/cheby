@@ -117,8 +117,6 @@ module pg_wb
   reg [31:0] wr_dat_d0;
 
   // WB decode signals
-  always_comb
-  ;
   assign adr_int = wb.adr[7:2];
   assign wb_en = wb.cyc & wb.stb;
 

@@ -23,8 +23,6 @@ module sramro
   reg wr_req_d0;
 
   // WB decode signals
-  always_comb
-  ;
   assign adr_int = wb.adr[7:2];
   assign wb_en = wb.cyc & wb.stb;
 
