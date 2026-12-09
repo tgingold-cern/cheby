@@ -19,6 +19,7 @@ jobs:
           python3 -m venv .venv
           source .venv/bin/activate
           python -V
+          pip install --upgrade pip
           pip install --only-deps .
 
       - name: Test Generation
@@ -41,6 +42,7 @@ jobs:
           python3 -m venv .venv
           source .venv/bin/activate
           python -V
+          pip install --upgrade pip
           pip install --only-deps .
 
       - name: Test Generation
