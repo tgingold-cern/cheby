@@ -18,3 +18,4 @@ debian/*
 !debian/rules
 !debian/*.lintian-overrides
 venv/
+doc/site/

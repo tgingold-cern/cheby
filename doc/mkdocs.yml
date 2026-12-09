@@ -9,36 +9,11 @@ repo_name: be-cem-edl/common/cheby
 edit_uri: -/edit/master/doc/user-guide/
 copyright: Copyright &copy; CERN
 
-# Paths are relative to this file.
 docs_dir: user-guide
 site_dir: site
 
 theme:
   name: material
-  features:
-    - content.code.copy
-    - navigation.sections
-    - navigation.top
-    - navigation.footer
-    - search.highlight
-  palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
-
-hooks:
-  - mkdocs_hooks.py
-
-watch:
-  - srcs/counter.cheby
-  - mkdocs_hooks.py
 
 nav:
   - Introduction: index.md
@@ -80,7 +55,6 @@ markdown_extensions:
   - pymdownx.inlinehilite
   - pymdownx.superfences
   - pymdownx.snippets:
-      # Made absolute by mkdocs_hooks.py, so the build works from any directory.
       base_path:
         - srcs
         - ../testfiles/tb
