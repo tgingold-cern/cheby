@@ -26,13 +26,25 @@ Python version 3.6 or later is required
 
 ## Documentation
 
-There is a user guide in the [doc/user-guide/](doc/user-guide) directory.  It contains a getting started
+There is a user guide in the [doc](doc) directory.  It contains a getting started
 part with an example.
 
+The documentation is build by CI and available at the following URLs:
+
+* The latest version, corresponding to the master branch:
+  https://be-cem-edl.web.cern.ch/cheby/branches/master/doc/
+
+* The latest release:
+  https://be-cem-edl.web.cern.ch/cheby/latest/doc/
+
+* A specific release (replace `vX.Y.Z` in the URL by a release):
+  https://be-cem-edl.web.cern.ch/cheby/vX.Y.Z/doc/
+
+### Manually building the documentation
+
 The documentation is built with [MkDocs](https://www.mkdocs.org/).  To build
-it, install the requirements from
-[doc/requirements.txt](doc/requirements.txt) and run `mkdocs` from within the
-[doc/](doc) directory:
+it, install the requirements from [doc/requirements.txt](doc/requirements.txt)
+and run `mkdocs` from within the doc directory:
 
 ```shell
 cd doc
@@ -64,8 +76,6 @@ To create a new release:
 * push the tag (git push origin vX.Y.0)
 
 * Announce on the cheby-codegen mailing list
-
-* Update the wiki at https://gitlab.cern.ch/cohtdrivers/cheby/wikis/home
 
 ## Changelog
 
