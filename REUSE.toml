@@ -1,0 +1,35 @@
+version = 1
+
+# Default for the files that carry no licensing information of their own.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 CERN <home.cern>"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Files that state a different license in their own header.
+
+[[annotations]]
+path = "testfiles/inter-mt/**"
+precedence = "closest"
+SPDX-License-Identifier = "SHL-2.0"
+
+[[annotations]]
+path = [
+  "testfiles/tb/wishbone_pkg.vhd",
+  "testfiles/tb/cheby_pkg.vhd",
+  "testfiles/tb/axi4lite_pkg.vhd",
+  "examples/svec-leds/top/svec_leds_top.vhd",
+  "testfiles/wbgen/svec_xloader_wb.wb",
+]
+precedence = "closest"
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+[[annotations]]
+path = [
+  "examples/axi4-gpio/axi_gpio.sv",
+  "examples/axi4-gpio/axi_gpio_tb.sv",
+  "examples/axi4-gpio/axi4_lite_if.sv",
+]
+precedence = "closest"
+SPDX-License-Identifier = "Apache-2.0"

@@ -20,7 +20,7 @@ maintainers = [
 
 description = "Generate HDL/C/Doc from HW/SW interface description"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = {file = "LICENSES/GPL-3.0-or-later.txt"}
 classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
