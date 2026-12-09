@@ -9,9 +9,21 @@ cheby gen-hdl --hdl=vhdl -o OUTPUT.vhdl -i INPUT.cheby
 ```
 
 By default, there is a comment header (at the start of the hdl file) with
-the options used to generate the file, the date of generation and the
-author.  You can disable this header generation using `--header=none`
-option.  You can remove the date and author using `--header=commit`.
+the options used to generate the file, the cheby version, the date of
+generation and the author.  Use `--header=commit` to remove the date and
+author, `--header=args` to also remove the version, or `--header=none` (or
+`--no-header`) to disable the header.  See
+[Generated file header](../command-line.md#generated-file-header).
+
+If the memory map defines address spaces (see
+[Address-space](../file-format.md#address-space)), the address space to
+generate must be selected with the `--address-space` option.  Run `cheby`
+once per address space.  The option is an error if the memory map has no
+address spaces.
+
+```shell
+cheby gen-hdl --address-space=bar0 -o OUTPUT_bar0.vhdl -i INPUT.cheby
+```
 
 By default, the `preset` attribute of registers is only used within the generated
 reset routine.  Modern FPGAs allow you to preload a value in registers as well,
@@ -23,7 +35,9 @@ asynchronous reset.
 
 With `--hdl=verilog` or `--hdl=sv`, the `--units` option generates one file
 per unit instead of a single file.  The files are named after the units and
-are prefixed by the value of the `--out-prefix` option.
+are prefixed by the value of the `--out-prefix` option (for example
+`--out-prefix=gen/` writes them in the `gen` directory).  The `-o` option is
+not used in that case.
 
 ## Generated HDL
 
@@ -66,7 +80,7 @@ bits may be omitted with the `bus-granularity` attribute.
 By default the AXI4-Lite interface uses one port per signal. It is
 possible to group all signals in one input and one output port by
 setting the `x-hdl.busgroup` attribute to `True`. The VHDL package can
-be found [as an appendix](appendix/axi4lite-pkg.md). The library where the
+be found [as an appendix](../appendix/axi4lite-pkg.md). The library where the
 VHDL package is compiled can be specified through the command line tool for
 x-hdl generation by adding the argument:
 
@@ -85,7 +99,7 @@ By default the wishbone interface uses one port per wishbone signal.
 It is possible to group all signals in one input and one output port
 by setting the `x-hdl.busgroup` attribute to `True`. The VHDL package,
 originating from [OHWR general-cores](https://ohwr.org/project/general-cores),
-can also be found [as an appendix](appendix/wishbone-pkg.md). The library
+can also be found [as an appendix](../appendix/wishbone-pkg.md). The library
 where the VHDL package is compiled can be specified through the command
 line tool for x-hdl generation by adding the argument:
 

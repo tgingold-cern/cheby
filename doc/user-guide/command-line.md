@@ -29,6 +29,27 @@ written.
 `cheby example` prints a simple cheby file that can be used as a starting
 point.
 
+## Generated file header
+
+The `gen-hdl`, `gen-consts`, `gen-wbgen-hdl` and `gen-gena-*` commands start
+the generated file with a comment header.  Its content is selected with the
+`--header` option:
+
+| Option                       | Content of the header                                          |
+| ---------------------------- | -------------------------------------------------------------- |
+| `--header=full` (default)    | cheby command-line arguments, cheby version, user and date     |
+| `--header=commit`            | cheby command-line arguments and cheby version                 |
+| `--header=args`              | cheby command-line arguments only                              |
+| `--header=none`              | no header                                                      |
+
+`--no-header` is a shorthand for `--header=none`.  The `commit` and `args`
+values make the output reproducible, which is useful when generated files are
+committed to a version control system.
+
+The text given by the `header` attribute of the memory map (see
+[Header](file-format.md#header)) is always included, even with
+`--header=none`.
+
 !!! note
     Before version 2.0, actions were given as flags (for example
     `cheby --gen-hdl=output.vhdl -i input.cheby`) and several actions could be

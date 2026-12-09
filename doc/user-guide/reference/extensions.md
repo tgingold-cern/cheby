@@ -204,7 +204,7 @@ which fits more than one card.
 
 Beside the attributes above x-driver-edge provides two elements
 (children) to be specified, for example in an `address-space` (see
-[Address-space](file-format.md#address-space)).
+[Address-space](../file-format.md#address-space)).
 
 * number
 * addr-mode

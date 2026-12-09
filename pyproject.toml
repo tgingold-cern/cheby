@@ -39,7 +39,7 @@ dynamic = ["version"]
 
 [project.urls]
 homepage="https://gitlab.cern.ch/be-cem-edl/common/cheby"
-documentation="https://gitlab.cern.ch/be-cem-edl/common/cheby"
+documentation="https://be-cem-edl.web.cern.ch/cheby/latest/doc"
 repository = "https://gitlab.cern.ch/be-cem-edl/common/cheby.git"
 issues = "https://gitlab.cern.ch/be-cem-edl/common/cheby/-/issues"
 
