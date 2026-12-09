@@ -991,7 +991,7 @@ def main():
         epilog="Convert the XML input file to cheby YAML file\n"
                "The result is printed on the standard output\n"
                "You can then use cheby to generate vhdl:\n"
-               " cheby --gen-gena-regctrl=OUTPUT.vhdl -i INPUT.cheby")
+               " cheby gen-gena-regctrl -o OUTPUT.vhdl -i INPUT.cheby")
     aparser.add_argument('--version', action='version',
                          version='%(prog)s ' + cheby.__version__)
     aparser.add_argument('FILE', nargs='+')

@@ -12,8 +12,8 @@ that there is no new format to invent and many text editors have
 already support for it.  However the file extension is usually
 `.cheby`.
 
-The nodes are `memory-map`, `reg`, `field`, `memory`, `repeat`, `block`
-and `submap`.
+The nodes are `memory-map`, `reg`, `field`, `memory`, `repeat`, `block`,
+`submap` and `address-space`.
 
 Some attributes are common to all nodes:
 
@@ -72,10 +72,16 @@ the HW module.  It can be:
 
 * `cern-be-vme-split-SZ`: CERN vme-like bus with split read and write address lines
 
-* `wb-32-be`: non-pipelined wishbone with 32 bit of data using the big-endian
-  convention
+* `cern-be-vme-err-SZ`, `cern-be-vme-err-split-SZ`: like the above, with a
+  bus error output
 
-* `wb-16`, `wb-32`: non-pipelined wishbone using 16 or 32 bit of data and
+* `wb-32-be`, `wb-16-be`: wishbone with 32 or 16 bit of data using the
+  big-endian convention
+
+* `wb-32-le`, `wb-16-le`: wishbone with 32 or 16 bit of data using the
+  little-endian convention
+
+* `wb-16`, `wb-32`: wishbone using 16 or 32 bit of data and
   big-endian convention by default
 
 * `simple-32`: a simple bus (with 32 bit of data) based on strobe and ack pulses.
@@ -88,7 +94,7 @@ the HW module.  It can be:
 The attribute `word-endian` can be used to specify the word endianness
 (how multi-word registers are laid out in memory).  It is optional,
 and the default is set according to the bus: `big` by default for
-`wb-32-be` and `cern-be-vme`, `little` for `apb-32`, `axi4-lite-32`,
+`wb-32-be` and `cern-be-vme`, `little` for `wb-*-le`, `apb-32`, `axi4-lite-32`,
 `simple-32` and `avalon-lite-32`.  It is possible to use `none` to
 disallow any multi-word registers, and thus having also a portable
 memory map.
@@ -146,10 +152,11 @@ The following attributes under `x-hdl` are supported:
 `repeat-indexing`
 :   When set to `true` on a `repeat` node, the repeat
     children are accessed using array indexing instead of flat expanded names.
-    In VHDL this generates an array of records accessed as `arr(0).field`;
+    In VHDL this generates arrays of records accessed as `itf_o(0).field`;
     in Verilog and SystemVerilog it generates an interface array accessed as
-    `arr[0].field`.  The default is `false`.  Can be combined with `iogroup`
-    and `iogroup-flatten` for nested record arrays.
+    `itf[0].field` (where `itf` is the `iogroup` name).  The default is
+    `false`.  Can be combined with `iogroup` and `iogroup-flatten` for nested
+    record arrays.
 
 `repeat-type-prefix`
 :   When set to `true` on a `repeat` node with
@@ -185,7 +192,9 @@ The following attributes under `x-hdl` are supported:
     Values finishing with "-in" acts on input signals, while values finishing
     with "-out" acts on output signals.  So for example "wr-in" adds a
     registers on input signals for write commands.  It is possible to use a
-    set of values separated by commas.  The default is "wr-in,rd-out".
+    set of values separated by commas.  The default is "wr-in,rd-out", except
+    for the `avalon-lite-32` bus where it is "none" (the Avalon interface
+    already inserts a pipeline stage).
     There are also aliases: "wr" is for "wr-in,wr-out", "rd" for "rd-in,rd-out",
     "in" for "wr-in,rd-in" and "out" for "wr-out,rd-out".
     Finally it is possible to use "none" not to use any pipelining.
@@ -207,8 +216,8 @@ The following attributes under `x-hdl` are supported:
     `word`, the address bus LSB bits are omitted.  So if a word is 4
     bytes, the address bus start at bit 2.  If set to `byte`, the address
     bus start at 0 (but those extra bits are ignored).  The default is
-    `word` and this option is currently only supported by the axi4-lite
-    bus and ignored by the other buses.  The purpose of this option is for
+    `word` and this option is currently only supported by the `axi4-lite-32`
+    and `apb-32` buses and ignored by the other buses.  The purpose of this option is for
     compatibility with Xilinx Vivado graphical tools.
 
 `bus-error`
@@ -326,23 +335,23 @@ register using the `preset` attribute.  It is also possible, but not enabled
 by default, to set the value of the register when the device starts (if
 supported by your platform) to the `preset` attribute (see `--hdl-preload`).
 
-For 32 bit registers, you can
-also use the map version (set in the root) as the initial value by
-giving the value `version` to the `preset` attribute.  Bits 0 to 7 are
-set to the patch level, bits 8 to 15 to the minor version and bits 16
-to 23 to the major.  You cannot have both `preset` and `constant` attributes.
+Using the `constant` attribute, a register gets a constant value taken from
+the root.  When `constant` is set to `memmap-version`, the value of the
+register is the `x-map-info/memmap-version` of the root; when it is set to
+`ident`, the value is the `x-map-info/ident` of the root.  Bits 0 to 7 of a
+version are set to the patch level, bits 8 to 15 to the minor version and
+bits 16 to 23 to the major.  For 32 bit registers, `constant: version` uses
+the deprecated root `version` attribute instead.  You cannot have both
+`preset` and `constant` attributes.
 
-Using the `constant` attribute, you can also give the value of attributes
-from the root `x-map-info` mapping.  When the `constant` attribute of
-a register is set to `memmap-version`, the value of the register is set
-to the value of the memmap-version.  Likewise for `ident`.
-
-Setting the `lock` attribute to true, a writable register or field can be
-temporarily locked. While being locked, the register or field maintains its
-current value and ignores any write requests. Furthermore, while being locked,
-the output can also be altered to a predetermined value set via `lock-value`
-attribute. The locking behavior is controlled via an external signal (defined
-through the `lock-port` attribute on the memory map).
+Setting the `lock` attribute of `x-hdl` to true, a writable register or field
+can be temporarily locked. While being locked, the register or field maintains
+its current value and ignores any write requests. Alternatively, the
+`lock-value` attribute of `x-hdl` sets a value that the output takes while
+being locked; the register itself can still be written.  `lock` and
+`lock-value` cannot be used together. The locking
+behavior is controlled via an external signal (defined through the
+`lock-port` attribute of `x-hdl` on the memory map).
 
 The `type` attribute within `x-hdl` is available and behaves as
 defined below in the section for fields.
@@ -368,8 +377,7 @@ where `lo` is the lowest bit and `hi` is the highest bit.  Bits are numbered
 using the little endian convention.
 
 It is possible to define the initial (reset) value of a field using the
-`preset` attribute. It is possible to define the value of a field used during
-an active test using the `test-value` attribute.
+`preset` attribute.
 
 It is possible to use a different type than the register type (which
 acts as the default type). The `float` type is not available for
@@ -393,8 +401,9 @@ The `type` attribute within `x-hdl` is available.  It can be set to:
 :   No logic is created.  In case of read from the bus, the current
     value on the input ports is returned.  The output ports are directly connected
     to the data bus.  It doesn't make sense not to also have a strobe port for
-    write.  A `wire` cannot have a `preset` attribute.  This is the default when
-    the access type is `ro`.
+    write.  The `preset` attribute of a `wire` is ignored by `gen-hdl` (with a
+    warning), but still used by other generators such as `gen-consts`.  This
+    is the default when the access type is `ro`.
 
 `const`
 :   No output available, the value is a constant, set by the `preset`
@@ -478,10 +487,10 @@ Example using `name-prefix` to suppress the block name from identifiers:
 ```
 
 In this example, the generated HDL signal name for the register will be
-`ctrl` rather than `grouping_blk_ctrl`.  With `x-c-header:name-prefix: false`,
+`ctrl` rather than `grouping_blk_ctrl`.  With `x-c-header/name-prefix: false`,
 the C header also omits the block wrapper struct so `ctrl` appears directly in
-the parent struct.  `x-hdl:name-prefix` does not affect C generation; use
-`x-c-header:name-prefix` for that.
+the parent struct.  `x-hdl/name-prefix` does not affect C generation; use
+`x-c-header/name-prefix` for that.
 
 When a child block or repeat declares its own `iogroup` inside a parent
 that also has one, setting `iogroup-flatten` to `false` generates a nested
@@ -572,7 +581,7 @@ Example of a replication:
 ```
 
 For generated names, the separator between the repeat name and the index can
-be controlled with `x-hdl.repeat-idx-separator` on the repeat node.  By
+be controlled with `x-hdl/repeat-idx-separator` on the repeat node.  By
 default it is `_`; setting `""` removes the separator.
 
 Examples of generated HDL prefixes for `name: chan`, `count: 2`,
@@ -580,7 +589,10 @@ and `name: cfg`:
 
 * default separator (`_`): `chan_0_cfg`, `chan_1_cfg`
 * no separator (`""`): `chan0_cfg`, `chan1_cfg`
-* custom separator (`"-"`): `chan-0_cfg`, `chan-1_cfg`
+* custom separator (`"_n"`): `chan_n0_cfg`, `chan_n1_cfg`
+
+The separator is used as-is, so it must produce valid HDL identifiers (for
+example `"-"` would not).
 
 Example with separator disabled:
 
@@ -598,9 +610,9 @@ Example with separator disabled:
 ```
 
 When `repeat-indexing` is set to `true`, the repeat generates an array that
-can be indexed rather than expanding each instance with a flat name.  In VHDL
-the access looks like `chan(0).ctrl`; in Verilog/SystemVerilog it becomes
-`chan[0].ctrl`.
+can be indexed rather than expanding each instance with a flat name.  The
+ports are named after the `iogroup`: in VHDL the access looks like
+`itf_o(0).ctrl`; in Verilog/SystemVerilog it becomes `itf[0].ctrl`.
 
 Example with array indexing:
 
@@ -626,36 +638,56 @@ Example with array indexing:
 This produces, for instance in VHDL:
 
 ```vhdl
-  type t_itf is record
-    ctrl   : std_logic_vector(31 downto 0);
-    status : std_logic_vector(31 downto 0);
-  end record;
-  type t_itf_array is array(natural range <>) of t_itf;
+  type t_itf_master_out is record
+    ctrl             : std_logic_vector(31 downto 0);
+  end record t_itf_master_out;
+  type t_itf_slave_out is record
+    status           : std_logic_vector(31 downto 0);
+  end record t_itf_slave_out;
+  subtype t_itf_master_in is t_itf_slave_out;
+  type t_itf_master_out_array is array(natural range <>) of
+    t_itf_master_out;
+  type t_itf_master_in_array is array(natural range <>) of
+    t_itf_master_in;
   ...
-  chan : t_itf_array(0 to 3);
+    itf_i                : in    t_itf_master_in_array(3 downto 0);
+    itf_o                : out   t_itf_master_out_array(3 downto 0)
+  ...
+  itf_o(0).ctrl <= chan_0_ctrl_reg;
 ```
 
 And in Verilog/SystemVerilog:
 
 ```verilog
-  interface t_itf;
-    logic [31:0] ctrl;
-    logic [31:0] status;
-    ...
-  endinterface
+interface t_itf;
+  logic [31:0] ctrl;
+  logic [31:0] status;
+  modport master(
+    input status,
+    output ctrl
+  );
   ...
-  t_itf chan[4];
-  // Access: top_regmap.chan[0].ctrl
+endinterface
+  ...
+    t_itf.master itf[4]
+  ...
+  assign itf[0].ctrl = chan_0_ctrl_reg;
 ```
 
-The element type of an indexed repeat is named `t_<repeat>`.  Two repeats
-with the same name in different blocks therefore generate the same type, and
-the VHDL package fails to compile.  Set `repeat-type-prefix` to `true` to
-prefix the type with the enclosing block.
+The element types of an indexed repeat are named after the repeat
+(`t_<repeat>_master_out`, `t_<repeat>_master_in`, ...).  Two repeats with
+the same name in different blocks therefore generate the same types, and the
+VHDL package fails to compile.  Set `repeat-type-prefix` to `true` to prefix
+the types with the enclosing block.
 
 For example, two blocks, each with a repeat of 4 ADCs:
 
 ```yaml
+memory-map:
+  name: adcs
+  bus: wb-32-be
+  x-hdl: {iogroup: regs}
+  children:
     - block:
         name: ctrl
         x-hdl: {iogroup: ctrl, iogroup-flatten: false}
@@ -678,13 +710,18 @@ For example, two blocks, each with a repeat of 4 ADCs:
                 - reg: {name: depth, access: rw, width: 32}
 ```
 
-|                                 | `ctrl.adc` type | `filter.adc` type          |
-| ------------------------------- | --------------- | -------------------------- |
-| Without `repeat-type-prefix`    | `t_adc`         | `t_adc` (already declared) |
-| With `repeat-type-prefix: true` | `t_adc`         | `t_filter_adc`             |
+|                                 | `ctrl.adc` type    | `filter.adc` type                     |
+| ------------------------------- | ------------------ | ------------------------------------- |
+| Without `repeat-type-prefix`    | `t_adc_master_out` | `t_adc_master_out` (already declared) |
+| With `repeat-type-prefix: true` | `t_adc_master_out` | `t_filter_adc_master_out`             |
 
-Only the type name changes.  The signals are still accessed as
-`ctrl.adc(0).cfg` and `filter.adc(0).depth`.
+Only the type names change.  The signals are still accessed as
+`regs_o.ctrl.adc(0).cfg` and `regs_o.filter.adc(0).depth`.
+
+!!! note
+    In the current version, `gen-hdl` fails when blocks with
+    `iogroup-flatten: false` contain an indexed repeat but the root has no
+    `iogroup`.  Set an `iogroup` on the root as in the example above.
 
 ## Submap
 
@@ -729,7 +766,7 @@ Example of an included submap:
 ```
 
 By default, when a submap is included, the record types of its `iogroup` are
-duplicated in the parent's VHDL package.  Setting the `x-hdl.reuse-submap-types`
+duplicated in the parent's VHDL package.  Setting the `x-hdl/reuse-submap-types`
 attribute to `True` makes the parent reuse the package generated for the submap
 when compiled standalone, instead of duplicating its record types.  This avoids
 type duplication and keeps a single source of truth for the submap's interface.
