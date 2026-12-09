@@ -16,8 +16,8 @@ node, or a list of nodes.  In the Cheby format, the type of the value
 for a tuple is fixed.
 
 It is possible to add extensions to the description, using a node name
-that starts with `x_` (or `x-`).  The extension to support Cheburashka
-particularities is `x_gena`.
+that starts with `x-`.  The extension to support Cheburashka
+particularities is `x-gena` (`x_gena` is also accepted for compatibility).
 
 ## Some definitions
 
@@ -85,15 +85,23 @@ node is `memory-map`, there is only one root node, and it has these attributes:
     representation of data.  Must be one of:
 
     * `apb-32`: APB bus using 32 bit words.
+    * `avalon-lite-32`: Avalon bus using 32 bit words.
     * `axi4-lite-32`: AXI4 lite bus using 32 bit words.
-    * `be-vme-32`: CERN-BE specific VME-like interface. 32 bit words, stored
-      in big-endian.
-    * `wb-32-be`: Wishbone bus using 32 bit words stored in big-endian.
+    * `cern-be-vme-SZ`, `cern-be-vme-split-SZ`, `cern-be-vme-err-SZ`,
+      `cern-be-vme-err-split-SZ`: CERN-BE specific VME-like interface, using
+      `SZ` (8, 16 or 32) bit words stored in big-endian.
+    * `simple-32`: simple strobe/ack bus using 32 bit words.
+    * `wb-32-be`, `wb-16-be`, `wb-32-le`, `wb-16-le`, `wb-32`, `wb-16`:
+      Wishbone bus using 32 or 16 bit words, stored in big-endian (`-be`, the
+      default) or little-endian (`-le`).
+
+    See [the bus attribute](../file-format.md#header) for details.
 
 `word-endian`
 :   Define the endianness of register longer than one word.
-    The default value is defined by the bus (big-endian for `be-vme` and
-    `wb-32-be`, little-endian for `apb-32` and `axi4-lite-32`), but can be
+    The default value is defined by the bus (big-endian for `cern-be-vme` and
+    `wb-*-be`, little-endian for `wb-*-le`, `apb-32`, `avalon-lite-32`,
+    `axi4-lite-32` and `simple-32`), but can be
     overridden by this attribute.  The value can be: `little`, `big` or
     `none`.  `none` means that no register can be longer than a word.
 
@@ -108,10 +116,14 @@ node is `memory-map`, there is only one root node, and it has these attributes:
 :   Longer text that explains the purpose of the map.
 
 `note`: *string*
-:   Additional text note.
+:   Additional text note.  Deprecated: use `description`.
 
-`children`: `{ reg | block | array }`
-:   Content of a memory map.
+`size`: *number*
+:   Optional number of bytes of the memory map.
+
+`children`: `{ reg | block | submap | memory | repeat | array }` or `{ address-space }`
+:   Content of a memory map.  Either all the children are `address-space`
+    nodes, or none of them is.
 
 !!! info "Compatibility"
     `name` corresponds to wbgen prefix.
@@ -129,8 +141,8 @@ directly. Contrary to fields, a register is addressable.
 :   Like for the root node but applied on a register.
 
 `width`: *number*
-:   Number of bits for this register; the default value being `word_size`.
-    Need to support at least 8, 16, 32 or 64.
+:   Number of bits for this register (required).  One of 8, 16, 32, 64
+    or 128.
 
 `type`: *string*
 :   The content of a register is either defined by its fields, or by its type.
@@ -140,19 +152,27 @@ directly. Contrary to fields, a register is addressable.
     the absence of fields.
 
 `access`: *string*
-:   Access mode from the SW point of view.  One of:
+:   Access mode from the SW point of view (required).  One of:
 
     * `rw`: register can be written or read.
     * `ro`: register can only be read. Values read can be different (e.g. a
       status)
-    * `cst`: register can only be read and is constant (at least between
-      two resets).
     * `wo`: register can only be written.
 
     Rationale: If we try to express the semantic of a register more
     closely (like rw1c), it becomes difficult to express all the
-    possibilities.  So better to stay with this minimal set (except for
-    `cst`).  Semantics can be refined by an hdl attribute.
+    possibilities.  So better to stay with this minimal set.  Semantics can
+    be refined by an hdl attribute.  A constant register is described with
+    the `constant` attribute or with the `const` type of `x-hdl`.
+
+`preset`: *number*
+:   Value of the register after reset, for a register without fields.
+
+`constant`: *string*
+:   The register is constant and its value comes from the root: one of
+    `ident`, `memmap-version` (from `x-map-info`), `map-version` (from
+    `x-gena`) or `version` (deprecated root `version`).  Cannot be used
+    together with `preset`.
 
     Rationale: In wbgen access is defined per field.  However, as only
     registers are addressable from a software point of view only registers
@@ -192,9 +212,12 @@ A field represent the smallest described data. It is a sequence of bits.
 `preset`: *number*
 :   Default value at reset
 
+`type`: *string*
+:   `unsigned` or `signed`; the default is the type of the register.
+
 Overlapping fields in a register are not allowed.
-Sub-word write accesses are not allowed: all fields of a word must be
-read or written at the same time.
+By default, sub-word write accesses are not supported: all fields of a word
+are read or written at the same time (see `x-hdl/wmask` for byte writes).
 
 !!! todo "TODO"
     enum: give a name to some or all the values [FIXME: how to share enum
@@ -224,7 +247,7 @@ A block regroups declarations.
 :   Number of bytes for that block. Must be large enough to contain all
     the children.
 
-`children`: `{ reg | block | array }`
+`children`: `{ reg | block | submap | memory | repeat | array }`
 :   Content of the block.
 
 ## submap
@@ -241,21 +264,27 @@ address that are decoded and handled externally through a bus.
 
 `align`: *boolean*
 :   If set to false, then doesn't enforce any restriction on size and
-    alignment. The default value is true.
+    alignment. The default value is true.  Only allowed for an included
+    submap.
 
 `filename`: *string*
 :   Relative cheby filename to be imported.
     If not specified, the submap is a generic submap, and both size and
     interface have to be specified.
 
+`include`: *boolean*
+:   Only with `filename`.  If true, the submap is directly included in the
+    map; otherwise a bus interface is generated.
+
 `interface`: *string*
 :   For a generic submap, this specifies the bus (same values as in the
-    header).  Otherwise, it can only be set to `include` if set.  In that
-    case, the submap will be directly included in the map.
+    header, plus `sram`).  It cannot be set when `filename` is given (the
+    deprecated value `include` is still accepted and means `include: true`).
 
 `size`: *number*
-:   Number of bytes for that submap. Must be large enough to contain all
-    the children.  This is optional.
+:   Number of bytes for that submap.  Required for a generic submap, and not
+    allowed when `filename` is given (the size is then the size of the
+    imported map).
 
 !!! info "Compatibility"
     There are two features in Cheburashka:
@@ -325,6 +354,13 @@ Describe a RAM or a ROM.
 `memsize`: *number*
 :   Number of bytes.  Expected to be a power of 2 for a memory.
 
+`memdepth`: *number*
+:   Number of elements, as an alternative to `memsize`.
+
+`interface`: *string*
+:   If present, the memory is not instantiated but accessed through a bus
+    of that type (same values as for a submap).
+
 `children`: `reg`
 :   The register describing one element of the memory.
 
@@ -339,15 +375,34 @@ enough to deserve a specific name (and not an attribute of a block).
 `address`: *address*
 :   Address of the repeat.
 
-`repeat`: *number*
+`count`: *number*
 :   Number of repetitions.
+
+`align`: *boolean*
+:   If set to false, then doesn't enforce any restriction on size and
+    alignment. The default value is true.
 
 `size`: *number*
 :   Optional number of bytes for the repetition. Must be large enough to
     contain all the children.
 
-`children`: `{ reg | block | array }`
+`children`: `{ reg | block | submap | memory | repeat | array }`
 :   Content of each repetition.
+
+## address-space
+
+An address space describes one of several independent address ranges of a
+device (for example the PCI BARs).  Address spaces can only be children of
+the root, and then all the children of the root must be address spaces.
+
+`name`: *string*<br>`description`: *string*<br>`comment`: *string*
+:   Like for the root node but applied on an address space.
+
+`size`: *number*
+:   Optional number of bytes of the address space.
+
+`children`: `{ reg | block | submap | memory | repeat | array }`
+:   Content of the address space.
 
 ## Annex: references
 

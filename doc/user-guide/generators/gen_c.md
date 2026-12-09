@@ -30,9 +30,9 @@ set, the structure tag will be prefixed by the name of the root.
 It avoids compiler errors if the name of the block is used in different
 designs.  It is strongly recommended to set this attribute.
 
-On a `block`, `x-c-header:name-prefix: false` omits that block's wrapper
+On a `block`, `x-c-header/name-prefix: false` omits that block's wrapper
 `struct` and places its children directly in the parent structure.  This is
-independent from `x-hdl:name-prefix`, which only affects HDL and documentation
+independent from `x-hdl/name-prefix`, which only affects HDL and documentation
 names.
 
 The `--bit-struct` option of `gen-c` adds C `struct`s also for bit fields within

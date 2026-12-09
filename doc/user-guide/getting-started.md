@@ -67,6 +67,8 @@ description file:
 cheby gen-doc -o counter.html -i counter.cheby
 ```
 
-For our example, the generated doc is:
+The default format is HTML; other formats can be selected with `--doc` (see
+[Generating documentation](generators/gen_doc.md)).  For our example, the
+documentation generated in Markdown (`--doc=md`) is:
 
 --8<-- "counter-doc.md"

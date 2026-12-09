@@ -141,10 +141,13 @@ documentation needs to be added:
 * board-type
 * driver-version
 * driver-version-suffix
-* schema-version
+* edge-version
+* schema-version (deprecated, use edge-version)
 * description
 * device-info
 * interrupt-controllers
+* irq-resource, dma-resource: for the `PLATFORM` bus type, add an IRQ or
+  a DMA resource; each can have a `name` and a `comment`
 * generate: set to False to exclude this block/reg from the driver
 * fifo: set FIFO depth. To be used within a reg
 * block-prefix
@@ -162,9 +165,11 @@ Might be added at some point:
 
 Currently supported: VME, PCI, VME64x, PLATFORM
 
-### schema-version
+### edge-version
 
-The EDGE version to be used; currently supported 3.x and 4.x
+The EDGE version to be used; currently supported 3.x and 4.x.  The default
+is 4.1.  The previous name of this attribute, `schema-version`, is
+deprecated.
 
 ### driver-version
 
@@ -224,6 +229,19 @@ With the following attributes, for each interrupt-controller:
 * reg-role
 * type: IRQ_V, IRQ_L, ASSERT
 * args: min-val, max-val
+
+## x-c-header
+
+Attributes for the C header generator (`cheby gen-c`):
+
+`prefix-struct`
+:   On the `memory-map` (root) only.  If true, the structure tags are
+    prefixed by the name of the root.  See
+    [Generating C header](../generators/gen_c.md).
+
+`name-prefix`
+:   On a `block`.  If false, the block's wrapper `struct` is omitted and its
+    children are placed directly in the parent structure.
 
 ## x-conversions
 
