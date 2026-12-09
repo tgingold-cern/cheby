@@ -38,3 +38,7 @@ cheby gen-gena-dsp-map -o OUTPUT.h -i INPUT.cheby
 cheby gen-gena-dsp-h -o OUTPUT.h -i INPUT.cheby
 cheby gen-gena-dsp-c -o OUTPUT.c -i INPUT.cheby
 ```
+
+All these commands start the generated files with a comment header; use
+`--header` or `--no-header` to control it (see
+[Generated file header](../command-line.md#generated-file-header)).

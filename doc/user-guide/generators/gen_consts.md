@@ -7,8 +7,8 @@ defines the address of the registers, the offset and a mask for each fields.
 cheby gen-consts --consts-style=STYLE -i INPUT.cheby
 ```
 
-The `STYLE` can be either `h`, `matlab`, `python`, `sv`, `tcl`, `verilog`,
-`vhdl`, `vhdl-ohwr`, or `vhdl-orig`. For vhdl the addresses and the offsets are
+The `STYLE` can be either `h`, `matlab`, `matlab-struct`, `python`, `sv`,
+`tcl`, `verilog` (the default), `vhdl`, `vhdl-ohwr`, or `vhdl-orig`. For vhdl the addresses and the offsets are
 integers, and the mask is not generated (as it would often overflow the integer
 range).
 
@@ -31,9 +31,12 @@ cheby gen-consts --consts-style=vhdl --consts-integer-width=64 -i INPUT.cheby
 A 64-bit `Natural` can hold any address of a memory map, so no `_SLV` constant
 is generated in that case.
 
-Some styles also support the generation of structured constant files by adding a
-`-struct` suffix to it. Thereby, the constants are grouped in a hierarchical
-structure instead of individual constants. E.g., `matlab-struct`.
+The `matlab-struct` style groups the constants in a hierarchical structure
+instead of generating individual constants.
+
+The generated file starts with a comment header; use `--header` or
+`--no-header` to control it (see
+[Generated file header](../command-line.md#generated-file-header)).
 
 Constants available in generated files are:
 
